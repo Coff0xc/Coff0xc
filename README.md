@@ -1,7 +1,7 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/chain-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="assets/chain-light.svg" />
-  <img alt="Four links: prompt injection, agent hijacking, MCP exploitation, tool poisoning." src="assets/chain-light.svg" width="880" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Coff0xc/Coff0xc/main/assets/chain-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Coff0xc/Coff0xc/main/assets/chain-light.svg" />
+  <img alt="Four links: prompt injection, agent hijacking, MCP exploitation, tool poisoning." src="https://raw.githubusercontent.com/Coff0xc/Coff0xc/main/assets/chain-light.svg" width="880" />
 </picture>
 
 Reproducible tools for authorized testing. A finding is a file, a line, a SARIF report, or a log that a second run can produce again. [coff0xc.github.io](https://coff0xc.github.io/)
