@@ -1,56 +1,105 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Coff0xc/Coff0xc/main/assets/chain-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Coff0xc/Coff0xc/main/assets/chain-light.svg" />
-  <img alt="Four links: prompt injection, agent hijacking, MCP exploitation, tool poisoning." src="https://raw.githubusercontent.com/Coff0xc/Coff0xc/main/assets/chain-light.svg" width="880" />
-</picture>
+LLM and agent security, MCP and tool security, secret exposure — with artifacts a second run can reproduce.  
+Site: [coff0xc.github.io](https://coff0xc.github.io/)
 
-Reproducible tools for authorized testing. A finding is a file, a line, a SARIF report, or a log that a second run can produce again. [coff0xc.github.io](https://coff0xc.github.io/)
+[![Followers](https://img.shields.io/github/followers/Coff0xc?style=flat-square&labelColor=161b22&color=21262d)](https://github.com/Coff0xc?tab=followers)
+[![Stars](https://img.shields.io/github/stars/Coff0xc?style=flat-square&labelColor=161b22&color=21262d)](https://github.com/Coff0xc?tab=repositories&sort=stargazers)
+[![cofflab](https://img.shields.io/github/last-commit/Coff0xc/cofflab?style=flat-square&label=cofflab&labelColor=161b22&color=21262d)](https://github.com/Coff0xc/cofflab)
 
-## Products
+```mermaid
+flowchart LR
+  A["Prompt injection"] --> B["Agent hijacking"]
+  B --> C["MCP exploitation"]
+  C --> D["Tool poisoning"]
 
-| Project | License | What it does |
-| --- | --- | --- |
-| [AutoRedTeam-Orchestrator](https://github.com/Coff0xc/AutoRedTeam-Orchestrator) | MIT | Local MCP and AI attack-surface audit. Default permission reads your own code and client config. An authorized engagement starts from one target file, and a finding is confirmed only after an outside check. |
-| [Github-API-scan](https://github.com/Coff0xc/Github-API-scan) | MIT | Scans an organization, a repository, or a local git tree for leaked AI API keys. Each row is a key plus the relay URL beside it. The raw key stays on the machine that ran the scan. |
-| [catchclaw](https://github.com/Coff0xc/catchclaw) | MIT | Authorized assessment for self-hosted AI and LLM platforms, written in Go. Version, module count, and platform profiles are in the repository README. |
-| [agentharbor](https://github.com/Coff0xc/agentharbor) | AGPL-3.0 | Honeypot for HTTP, SSH, MCP, and a fake OpenAI-compatible API. It stores encrypted evidence. A label means planted bait was followed. |
+  style A fill:#c76057,stroke:#30363d,color:#f0f6fc
+  style B fill:#8573b5,stroke:#30363d,color:#f0f6fc
+  style C fill:#d4985f,stroke:#30363d,color:#0d1117
+  style D fill:#5f9472,stroke:#30363d,color:#f0f6fc
+```
 
-## Catalog
+## Pinned work
 
-| Project | License | What it does |
-| --- | --- | --- |
-| [cofflab](https://github.com/Coff0xc/cofflab) | MIT for original notes and tools | Index of public PoCs. Each entry records the product, scores, and dates. Third-party snapshots keep the licenses listed in `NOTICE`. |
+<table>
+<tr>
+<td width="50%" valign="top">
 
-## Also
+### [AutoRedTeam-Orchestrator](https://github.com/Coff0xc/AutoRedTeam-Orchestrator)
 
-| Project | License | What it does |
-| --- | --- | --- |
-| [LLM-Security-Assessment-Framework](https://github.com/Coff0xc/LLM-Security-Assessment-Framework) | MIT | FORGEDAN. LLM security assessment with a fixed set of attack methods, model adapters, and a Vue 3 dashboard. |
-| [CTF-MCP](https://github.com/Coff0xc/CTF-MCP) | MIT | MCP server for CTF work across web, crypto, and pwn. Tools are marked by risk. |
-| [coffee-skill](https://github.com/Coff0xc/coffee-skill) | Source-available | Codex and Agent Skills workflow pack. Personal, learning, research, and other noncommercial use is allowed. Commercial use needs prior written permission. |
+Local MCP / AI attack-surface audit and authorized-engagement evidence gate.
 
-## Principles
+[![Stars](https://img.shields.io/github/stars/Coff0xc/AutoRedTeam-Orchestrator?style=flat-square&labelColor=161b22&color=21262d)](https://github.com/Coff0xc/AutoRedTeam-Orchestrator/stargazers)
+[![MIT](https://img.shields.io/github/license/Coff0xc/AutoRedTeam-Orchestrator?style=flat-square&labelColor=161b22&color=21262d)](https://github.com/Coff0xc/AutoRedTeam-Orchestrator/blob/main/LICENSE)
 
-- Authorized testing only. Owned systems, labs, CTFs, or an explicit yes.
-- Evidence over claims. A command, a log, a SARIF file, and a second run that matches.
-- Defender-first. A published method has to be usable for detection and regression.
-- Sharp boundaries. No hidden production assumptions, no leaked credentials, no irreversible actions.
+</td>
+<td width="50%" valign="top">
 
-## Toolbox
+### [Github-API-scan](https://github.com/Coff0xc/Github-API-scan)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=python,go,ts,docker,linux,git,bash&theme=dark&perline=7" />
-  <img src="https://skillicons.dev/icons?i=python,go,ts,docker,linux,git,bash&theme=light&perline=7" alt="Python, Go, TypeScript, Docker, Linux, Git, Bash" />
-</picture>
+Find leaked AI API keys in GitHub or local git; pair each key with its relay URL.
 
-## Contributions
+[![Stars](https://img.shields.io/github/stars/Coff0xc/Github-API-scan?style=flat-square&labelColor=161b22&color=21262d)](https://github.com/Coff0xc/Github-API-scan/stargazers)
+[![MIT](https://img.shields.io/github/license/Coff0xc/Github-API-scan?style=flat-square&labelColor=161b22&color=21262d)](https://github.com/Coff0xc/Github-API-scan)
 
-Private contribution visibility follows the GitHub profile setting. The drawing below is generated from the visible activity.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### [catchclaw](https://github.com/Coff0xc/catchclaw)
+
+Authorized assessment for self-hosted AI / LLM platforms (Go). Details in the repo README.
+
+[![Stars](https://img.shields.io/github/stars/Coff0xc/catchclaw?style=flat-square&labelColor=161b22&color=21262d)](https://github.com/Coff0xc/catchclaw/stargazers)
+[![MIT](https://img.shields.io/github/license/Coff0xc/catchclaw?style=flat-square&labelColor=161b22&color=21262d)](https://github.com/Coff0xc/catchclaw)
+
+</td>
+<td width="50%" valign="top">
+
+### [agentharbor](https://github.com/Coff0xc/agentharbor)
+
+Honeypot for HTTP, SSH, MCP, and fake OpenAI APIs — encrypted evidence, not an AI detector.
+
+[![Stars](https://img.shields.io/github/stars/Coff0xc/agentharbor?style=flat-square&labelColor=161b22&color=21262d)](https://github.com/Coff0xc/agentharbor/stargazers)
+[![AGPL-3.0](https://img.shields.io/github/license/Coff0xc/agentharbor?style=flat-square&labelColor=161b22&color=21262d)](https://github.com/Coff0xc/agentharbor)
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### [cofflab](https://github.com/Coff0xc/cofflab)
+
+Curated public PoC index (CVE and non-CVE). Third-party snapshots stay under their own licenses in `NOTICE`.
+
+[![Stars](https://img.shields.io/github/stars/Coff0xc/cofflab?style=flat-square&labelColor=161b22&color=21262d)](https://github.com/Coff0xc/cofflab/stargazers)
+[![MIT](https://img.shields.io/github/license/Coff0xc/cofflab?style=flat-square&labelColor=161b22&color=21262d)](https://github.com/Coff0xc/cofflab)
+
+</td>
+<td width="50%" valign="top">
+
+### [LLM-Security-Assessment-Framework](https://github.com/Coff0xc/LLM-Security-Assessment-Framework)
+
+FORGEDAN — structured LLM security assessment with a Vue 3 dashboard.
+
+[![Stars](https://img.shields.io/github/stars/Coff0xc/LLM-Security-Assessment-Framework?style=flat-square&labelColor=161b22&color=21262d)](https://github.com/Coff0xc/LLM-Security-Assessment-Framework/stargazers)
+[![MIT](https://img.shields.io/github/license/Coff0xc/LLM-Security-Assessment-Framework?style=flat-square&labelColor=161b22&color=21262d)](https://github.com/Coff0xc/LLM-Security-Assessment-Framework)
+
+</td>
+</tr>
+</table>
+
+**More:** [CTF-MCP](https://github.com/Coff0xc/CTF-MCP) · [coffee-skill](https://github.com/Coff0xc/coffee-skill) (source-available; commercial use needs written permission)
+
+## How I work
+
+Authorized scope only · evidence before claims · defender-usable output · sharp tool boundaries
+
+<p align="left">
+  <img src="https://skillicons.dev/icons?i=python,go,ts,docker,linux,git,bash&theme=dark&perline=7" alt="Python, Go, TypeScript, Docker, Linux, Git, Bash" />
+</p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Coff0xc/Coff0xc/output/github-snake-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Coff0xc/Coff0xc/output/github-snake.svg" />
-  <img alt="Contribution graph" src="https://raw.githubusercontent.com/Coff0xc/Coff0xc/output/github-snake-dark.svg" />
+  <img alt="Contribution activity" src="https://raw.githubusercontent.com/Coff0xc/Coff0xc/output/github-snake-dark.svg" />
 </picture>
-
-<p align="center"><code>break carefully, document clearly</code></p>
