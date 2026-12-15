@@ -10,7 +10,7 @@
 
 [![Website](https://img.shields.io/badge/website-coff0xc.github.io-111827?style=for-the-badge&logo=googlechrome&logoColor=white)](https://coff0xc.github.io/)
 [![GitHub followers](https://img.shields.io/github/followers/Coff0xc?style=for-the-badge&logo=github&label=Followers)](https://github.com/Coff0xc?tab=followers)
-[![CVE records](https://img.shields.io/badge/CVE%20records-8-b91c1c?style=for-the-badge&logo=shield&logoColor=white)](https://nvd.nist.gov/vuln/search/results?form_type=Basic&results_type=overview&query=Coff0xc)
+[![CVE records](https://img.shields.io/badge/CVE%20records-8-b91c1c?style=for-the-badge&logo=shield&logoColor=white)](#cve-disclosures)
 
 </div>
 
@@ -115,7 +115,7 @@ I am an AI security researcher and engineer working where **LLMs, agents, tools,
 
 ## CVE disclosures
 
-Eight public CVE records covering **BaaRai ARTEX**, a security-sensitive AI / agent platform. The first three affect versions before `0.7.0`; the remaining five affect versions before `0.7.1` (CVE-2026-151928 affects `0.7.0` through `<0.7.1`).
+Eight public CVE records covering [**BaaRai ARTEX**](https://github.com/BaaRai/ARTEX), a security-sensitive AI / agent platform. The first three affect versions before `0.7.0`; the remaining five affect versions before `0.7.1` (CVE-2026-151928 affects `0.7.0` through `<0.7.1`).
 
 | CVE | Impact | Fixed in | Public record |
 | --- | --- | --- | --- |
