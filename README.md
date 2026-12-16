@@ -4,7 +4,7 @@
 
 > I break AI systems so they can be defended.  
 > 拆解 AI 系统，只为让它们更安全。  
-> Исследую AI-системы, чтобы сделать их безопаснее.
+> Я испытываю AI-системы на прочность, чтобы их можно было защищать.
 
 [Website](https://coff0xc.github.io/) · [GitHub](https://github.com/Coff0xc) · Hong Kong
 
@@ -91,6 +91,10 @@ LLM 与 Agent 安全 · MCP 与工具链 · AI 应用漏洞 · 安全自动化 �
 ## Work together · 合作 · Сотрудничество
 
 Open to AI security research, responsible disclosure, product assessments, talks, and research exchange—including roles focused on AI security.
+
+欢迎 AI 安全研究、负责任披露、产品评估、演讲与研究交流，也欢迎 AI 安全相关岗位联系。
+
+Открыт к сотрудничеству в исследованиях безопасности AI, responsible disclosure, оценке продуктов, выступлениям и обмену опытом. Рассматриваю и профессиональные предложения в сфере AI security.
 
 **Building or defending AI systems?** [Get in touch](https://coff0xc.github.io/) · [GitHub](https://github.com/Coff0xc)
 
