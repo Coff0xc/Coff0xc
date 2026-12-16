@@ -15,26 +15,80 @@
   <a href="https://github.com/coff0xc"><b>GitHub</b></a>
 </p>
 
-# Безопасность AI на границе доверия
+Мне важно место, где ответ модели становится вызовом инструмента, правом или доступом к данным. Без письменных границ я не тестирую.
 
-Мне важно место, где ответ модели становится вызовом инструмента, правом или доступом к данным.
+<table>
+<tr>
+<td width="33%" valign="top">
 
-- **Модель → агент.** Инъекции в промпт и перехват агента. Фраза «так нельзя» — не контроль.
-- **Агент → инструмент.** Доверяет ли MCP описанию инструмента, не подменено ли оно, и можно ли обойти подтверждение.
-- **Инструмент → среда.** Кто имеет право действовать, куда утекают секреты, SSRF, и можно ли потом проверить след запуска.
+**Модель → агент**
 
-Без письменных границ я не тестирую.
+Инъекции в промпт и перехват агента. Фраза «так нельзя» — не контроль.
+
+</td>
+<td width="33%" valign="top">
+
+**Агент → инструмент**
+
+Доверяет ли MCP описанию инструмента, не подменено ли оно, и можно ли обойти подтверждение.
+
+</td>
+<td width="33%" valign="top">
+
+**Инструмент → среда**
+
+Кто имеет право действовать, куда утекают секреты, SSRF, и можно ли потом проверить след запуска.
+
+</td>
+</tr>
+</table>
 
 ## Что делаю
 
-- [**AutoRedTeam**](https://github.com/Coff0xc/AutoRedTeam-Orchestrator) — локальная оценка поверхности атаки MCP и AI. Находку оставляю только если она проходит проверку доказательств.
-- [**catchclaw**](https://github.com/Coff0xc/catchclaw) — проверка самостоятельно развёрнутых платформ AI и LLM.
-- [**FORGEDAN**](https://github.com/Coff0xc/LLM-Security-Assessment-Framework) — тесты безопасности LLM, которые заканчиваются отчётом, его можно прогнать ещё раз.
-- [**agentharbor**](https://github.com/Coff0xc/agentharbor) — ловушки для HTTP, SSH, MCP и поддельных AI API.
-- [**Github-API-scan**](https://github.com/Coff0xc/Github-API-scan) — ищет раскрытые ключи AI API в согласованных границах и проверяет, отвечает ли ключ.
-- [**CTF-MCP**](https://github.com/Coff0xc/CTF-MCP) — инструменты MCP для CTF.
-- [**cofflab**](https://github.com/Coff0xc/cofflab) — публичные PoC, которые я сначала читаю. Часть прогоняю в песочнице.
+<table>
+<tr>
+<td width="28%"><a href="https://github.com/Coff0xc/AutoRedTeam-Orchestrator"><b>AutoRedTeam</b></a></td>
+<td>Локальная оценка поверхности атаки MCP и AI. Находку оставляю только если она проходит проверку доказательств.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Coff0xc/catchclaw"><b>catchclaw</b></a></td>
+<td>Проверка самостоятельно развёрнутых платформ AI и LLM.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Coff0xc/LLM-Security-Assessment-Framework"><b>FORGEDAN</b></a></td>
+<td>Тесты безопасности LLM, которые заканчиваются отчётом. Его можно прогнать ещё раз.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Coff0xc/agentharbor"><b>agentharbor</b></a></td>
+<td>Ловушки для HTTP, SSH, MCP и поддельных AI API.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Coff0xc/Github-API-scan"><b>Github-API-scan</b></a></td>
+<td>Ищет раскрытые ключи AI API в согласованных границах и проверяет, отвечает ли ключ.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Coff0xc/CTF-MCP"><b>CTF-MCP</b></a></td>
+<td>Инструменты MCP для CTF.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Coff0xc/cofflab"><b>cofflab</b></a></td>
+<td>Публичные PoC, которые я сначала читаю. Часть прогоняю в песочнице.</td>
+</tr>
+</table>
 
 ## CVE
 
-[CVE-2026-145660](https://www.cve.org/CVERecord?id=CVE-2026-145660) · [CVE-2026-145661](https://www.cve.org/CVERecord?id=CVE-2026-145661) · [CVE-2026-145662](https://www.cve.org/CVERecord?id=CVE-2026-145662) · [CVE-2026-151914](https://www.cve.org/CVERecord?id=CVE-2026-151914) · [CVE-2026-151915](https://www.cve.org/CVERecord?id=CVE-2026-151915) · [CVE-2026-151916](https://www.cve.org/CVERecord?id=CVE-2026-151916) · [CVE-2026-151928](https://www.cve.org/CVERecord?id=CVE-2026-151928) · [CVE-2026-151929](https://www.cve.org/CVERecord?id=CVE-2026-151929)
+<table>
+<tr>
+<td><a href="https://www.cve.org/CVERecord?id=CVE-2026-145660">CVE-2026-145660</a></td>
+<td><a href="https://www.cve.org/CVERecord?id=CVE-2026-145661">CVE-2026-145661</a></td>
+<td><a href="https://www.cve.org/CVERecord?id=CVE-2026-145662">CVE-2026-145662</a></td>
+<td><a href="https://www.cve.org/CVERecord?id=CVE-2026-151914">CVE-2026-151914</a></td>
+</tr>
+<tr>
+<td><a href="https://www.cve.org/CVERecord?id=CVE-2026-151915">CVE-2026-151915</a></td>
+<td><a href="https://www.cve.org/CVERecord?id=CVE-2026-151916">CVE-2026-151916</a></td>
+<td><a href="https://www.cve.org/CVERecord?id=CVE-2026-151928">CVE-2026-151928</a></td>
+<td><a href="https://www.cve.org/CVERecord?id=CVE-2026-151929">CVE-2026-151929</a></td>
+</tr>
+</table>
