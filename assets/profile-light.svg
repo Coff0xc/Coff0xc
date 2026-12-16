@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" aria-labelledby="title desc">
+<title id="title">Coff0xc — AI security research and engineering</title>
+<desc id="desc">Test the boundary. Build the defense. A diagram connects inputs, an agent, and tools across a trust boundary.</desc>
+<rect width="1200" height="380" rx="4" fill="#f2f7f4"/>
+<path d="M0 1H1200" stroke="#0b7360" stroke-width="2"/>
+<text x="48" y="57" fill="#0b7360" font-size="18" font-weight="400" font-family="Consolas, monospace">AI SECURITY / RESEARCH &amp; ENGINEERING</text>
+<text x="42" y="184" fill="#142d2b" font-size="116" font-weight="650" font-family="Segoe UI, Arial, sans-serif">Coff0xc</text>
+<text x="48" y="246" fill="#142d2b" font-size="31" font-weight="400" font-family="Segoe UI, Arial, sans-serif">Test the boundary. Build the defense.</text>
+<text x="48" y="328" fill="#46635f" font-size="19" font-weight="400" font-family="Consolas, monospace">LLM / AGENTS / MCP</text>
+<path d="M700 48V332" stroke="#bbd1c9"/>
+<rect x="744" y="105" width="406" height="165" rx="4" fill="none" stroke="#bbd1c9" stroke-dasharray="5 7"/>
+<path d="M784 187H1110" stroke="#0b7360" stroke-width="2"/>
+<text x="757" y="86" fill="#46635f" font-size="17" font-weight="400" font-family="Consolas, monospace">TRUST BOUNDARY</text>
+<circle cx="790" cy="187" r="24" fill="#f2f7f4" stroke="#0b7360" stroke-width="2"/>
+<circle cx="790" cy="187" r="5" fill="#0b7360"/>
+<text x="764" y="239" fill="#142d2b" font-size="17" font-weight="400" font-family="Consolas, monospace">INPUT</text>
+<circle cx="946" cy="187" r="24" fill="#f2f7f4" stroke="#0b7360" stroke-width="2"/>
+<circle cx="946" cy="187" r="5" fill="#0b7360"/>
+<text x="920" y="239" fill="#142d2b" font-size="17" font-weight="400" font-family="Consolas, monospace">AGENT</text>
+<circle cx="1102" cy="187" r="24" fill="#f2f7f4" stroke="#0b7360" stroke-width="2"/>
+<circle cx="1102" cy="187" r="5" fill="#0b7360"/>
+<text x="1076" y="239" fill="#142d2b" font-size="17" font-weight="400" font-family="Consolas, monospace">TOOLS</text>
+<text x="757" y="328" fill="#46635f" font-size="17" font-weight="400" font-family="Consolas, monospace">SCOPE  /  EVIDENCE  /  DEFENSE</text>
+</svg>
