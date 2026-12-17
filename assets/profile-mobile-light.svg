@@ -1,14 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" role="img" aria-labelledby="title desc">
-<title id="title">Coff0xc — security researcher</title>
-<desc id="desc">Security researcher, threat hunter, security engineer, and AI security engineer. Test the boundary. Build the defense.</desc>
-<rect width="640" height="420" fill="#f4f7f5"/>
-<rect width="640" height="3" fill="#0b7360"/>
-<text x="36" y="78" fill="#0b7360" font-size="13" font-weight="600" font-family="Segoe UI, Arial, sans-serif" letter-spacing="2.4">SECURITY RESEARCH</text>
-<text x="32" y="168" fill="#142d2b" font-size="72" font-weight="600" font-family="Segoe UI, Arial, sans-serif">Coff0xc</text>
-<text x="36" y="214" fill="#142d2b" font-size="26" font-weight="400" font-family="Segoe UI, Arial, sans-serif">Test the boundary.</text>
-<text x="36" y="250" fill="#142d2b" font-size="26" font-weight="400" font-family="Segoe UI, Arial, sans-serif">Build the defense.</text>
-<path d="M36 286H220" stroke="#d5e4de" stroke-width="1"/>
-<text x="36" y="328" fill="#5d7570" font-size="16" font-weight="400" font-family="Segoe UI, Arial, sans-serif">Researcher  ·  Hunter</text>
-<text x="36" y="356" fill="#5d7570" font-size="16" font-weight="400" font-family="Segoe UI, Arial, sans-serif">Security engineer</text>
-<text x="36" y="384" fill="#5d7570" font-size="16" font-weight="400" font-family="Segoe UI, Arial, sans-serif">AI security engineer</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="200" viewBox="0 0 360 200" role="img" aria-labelledby="title desc">
+<title id="title">Coff0xc</title>
+<desc id="desc">Security researcher, threat hunter, security engineer, and AI security engineer.</desc>
+<rect width="360" height="200" fill="#f6f1e8"/>
+<rect x="20" y="36" width="2" height="60" fill="#8c3b24"/>
+<text x="36" y="84" fill="#1a1612" font-size="36" font-weight="400" font-family="Georgia, 'Palatino Linotype', Palatino, 'Times New Roman', Times, serif">Coff<tspan font-family="ui-monospace, 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="32">0</tspan>xc</text>
+<text x="36" y="132" fill="#5a5248" font-size="13" font-weight="400" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" letter-spacing="0.2">Security researcher  ·  Threat hunter</text>
+<text x="36" y="160" fill="#5a5248" font-size="13" font-weight="400" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" letter-spacing="0.2">Security engineer  ·  AI security engineer</text>
 </svg>
