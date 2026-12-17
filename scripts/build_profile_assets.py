@@ -12,30 +12,35 @@ from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[1]
 SANS = "Segoe UI, Helvetica Neue, Arial, sans-serif"
-PRIMARY = "Security Researcher"
-SECONDARY = "Security Engineer  ·  AI Security  ·  AI-enabled Security"
+MONO = "ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, monospace"
 DESC = (
     "Coff0xc. Security researcher. Security engineer, AI security, "
     "and AI-enabled security."
 )
 PALETTES = {
     "light": {
-        "bg": "#ececec",
-        "panel": "#dcdcdc",
+        "bg": "#e6e6e6",
+        "dot": "#cfcfcf",
+        "window": "#f4f4f4",
+        "bar": "#ececec",
+        "line": "#c4c4c4",
         "ink": "#141414",
         "muted": "#4a4a4a",
-        "rule": "#8a8a8a",
-        "bar": "#5c5c5c",
-        "mark": "#c8c8c8",
+        "dot1": "#8a8a8a",
+        "dot2": "#6e6e6e",
+        "dot3": "#535353",
     },
     "dark": {
-        "bg": "#101010",
-        "panel": "#1c1c1c",
+        "bg": "#0c0c0c",
+        "dot": "#1c1c1c",
+        "window": "#161616",
+        "bar": "#1c1c1c",
+        "line": "#3a3a3a",
         "ink": "#f2f2f2",
         "muted": "#b0b0b0",
-        "rule": "#6a6a6a",
-        "bar": "#8a8a8a",
-        "mark": "#2a2a2a",
+        "dot1": "#6a6a6a",
+        "dot2": "#8a8a8a",
+        "dot3": "#a8a8a8",
     },
 }
 
@@ -66,8 +71,8 @@ def assert_palette(theme: str) -> None:
     palette = PALETTES[theme]
     for key in palette:
         luminance(palette[key])
-    name_ratio = contrast(palette["ink"], palette["bg"])
-    role_ratio = contrast(palette["muted"], palette["bg"])
+    name_ratio = contrast(palette["ink"], palette["window"])
+    role_ratio = contrast(palette["muted"], palette["window"])
     if name_ratio < 4.5:
         raise SystemExit(f"{theme} name contrast {name_ratio:.2f} < 4.5")
     if role_ratio < 4.5:
@@ -77,13 +82,19 @@ def assert_palette(theme: str) -> None:
 def cover(theme: str, mobile: bool) -> str:
     assert_palette(theme)
     palette = PALETTES[theme]
-    width, height = (720, 300) if mobile else (1280, 420)
+    width, height = (720, 300) if mobile else (1280, 340)
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
         f'viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
         '<title id="title">Coff0xc</title>',
         f'<desc id="desc">{escape(DESC)}</desc>',
+        "<defs>",
+        '<pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">',
+        f'<circle cx="1.2" cy="1.2" r="1" fill="{palette["dot"]}"/>',
+        "</pattern>",
+        "</defs>",
         f'<rect width="{width}" height="{height}" fill="{palette["bg"]}"/>',
+        f'<rect width="{width}" height="{height}" fill="url(#dots)"/>',
     ]
 
     def text(
@@ -92,40 +103,133 @@ def cover(theme: str, mobile: bool) -> str:
         value: str,
         size: int,
         color: str,
+        family: str,
         weight: int = 400,
         spacing: float = 0,
+        anchor: str = "start",
     ) -> None:
         extra = f' letter-spacing="{spacing}"' if spacing else ""
+        if anchor != "start":
+            extra += f' text-anchor="{anchor}"'
         parts.append(
             f'<text x="{x}" y="{y}" fill="{color}" font-size="{size}" '
-            f'font-weight="{weight}" font-family="{SANS}"{extra}>'
+            f'font-weight="{weight}" font-family="{family}"{extra}>'
             f"{escape(value)}</text>"
         )
 
+    def ticks(x: int, y: int, w: int, h: int) -> None:
+        mark = palette["line"]
+        for px, py, dx, dy in (
+            (x, y, 12, 0),
+            (x, y, 0, 12),
+            (x + w, y, -12, 0),
+            (x + w, y, 0, 12),
+            (x, y + h, 12, 0),
+            (x, y + h, 0, -12),
+            (x + w, y + h, -12, 0),
+            (x + w, y + h, 0, -12),
+        ):
+            parts.append(
+                f'<line x1="{px}" y1="{py}" x2="{px + dx}" y2="{py + dy}" '
+                f'stroke="{mark}" stroke-width="1"/>'
+            )
+
     if mobile:
-        parts.append(f'<rect width="{width}" height="8" fill="{palette["bar"]}"/>')
-        text(36, 108, "Coff0xc", 48, palette["ink"], weight=600)
+        x, y, w, h = 28, 28, 664, 244
+        ticks(16, 16, 688, 268)
         parts.append(
-            f'<rect x="36" y="128" width="120" height="1" fill="{palette["rule"]}"/>'
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" '
+            f'fill="{palette["window"]}" stroke="{palette["line"]}" stroke-width="1"/>'
         )
-        text(36, 176, PRIMARY, 18, palette["ink"], spacing=0.4)
-        text(36, 210, "Security Engineer", 15, palette["muted"])
-        text(36, 238, "AI Security  ·  AI-enabled Security", 15, palette["muted"])
+        parts.append(
+            f'<rect x="{x}" y="{y}" width="{w}" height="36" rx="10" fill="{palette["bar"]}"/>'
+        )
+        parts.append(
+            f'<rect x="{x}" y="{y + 26}" width="{w}" height="10" fill="{palette["bar"]}"/>'
+        )
+        parts.append(
+            f'<line x1="{x}" y1="{y + 36}" x2="{x + w}" y2="{y + 36}" '
+            f'stroke="{palette["line"]}" stroke-width="1"/>'
+        )
+        for index, fill in enumerate((palette["dot1"], palette["dot2"], palette["dot3"])):
+            parts.append(
+                f'<circle cx="{x + 22 + index * 16}" cy="{y + 18}" r="4.5" fill="{fill}"/>'
+            )
+        text(
+            x + w - 18,
+            y + 23,
+            "coff0xc",
+            12,
+            palette["muted"],
+            MONO,
+            spacing=0.8,
+            anchor="end",
+        )
+        text(x + 24, y + 96, "Coff0xc", 40, palette["ink"], SANS, weight=600)
+        parts.append(
+            f'<rect x="{x + 24}" y="{y + 110}" width="88" height="1" fill="{palette["line"]}"/>'
+        )
+        text(x + 24, y + 148, "role", 12, palette["muted"], MONO)
+        text(x + 88, y + 148, "Security Researcher", 14, palette["ink"], SANS)
+        text(x + 24, y + 178, "also", 12, palette["muted"], MONO)
+        text(x + 88, y + 178, "Security Engineer", 14, palette["ink"], SANS)
+        text(x + 88, y + 204, "AI Security  ·  AI-enabled Security", 14, palette["ink"], SANS)
     else:
-        parts.append(f'<rect width="8" height="{height}" fill="{palette["bar"]}"/>')
+        x, y, w, h = 48, 32, 1184, 276
+        ticks(24, 16, 1232, 308)
         parts.append(
-            f'<rect x="900" y="0" width="380" height="{height}" fill="{palette["panel"]}"/>'
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" '
+            f'fill="{palette["window"]}" stroke="{palette["line"]}" stroke-width="1"/>'
         )
-        parts.append(f'<rect x="948" y="88" width="220" height="8" fill="{palette["mark"]}"/>')
-        parts.append(f'<rect x="948" y="124" width="164" height="8" fill="{palette["mark"]}"/>')
-        parts.append(f'<rect x="948" y="160" width="108" height="8" fill="{palette["mark"]}"/>')
-        parts.append(f'<rect x="948" y="260" width="8" height="72" fill="{palette["mark"]}"/>')
-        text(56, 168, "Coff0xc", 76, palette["ink"], weight=600)
         parts.append(
-            f'<rect x="56" y="196" width="168" height="1" fill="{palette["rule"]}"/>'
+            f'<rect x="{x}" y="{y}" width="{w}" height="40" rx="12" fill="{palette["bar"]}"/>'
         )
-        text(56, 252, PRIMARY, 22, palette["ink"], spacing=0.6)
-        text(56, 292, SECONDARY, 16, palette["muted"], spacing=0.2)
+        parts.append(
+            f'<rect x="{x}" y="{y + 28}" width="{w}" height="12" fill="{palette["bar"]}"/>'
+        )
+        parts.append(
+            f'<line x1="{x}" y1="{y + 40}" x2="{x + w}" y2="{y + 40}" '
+            f'stroke="{palette["line"]}" stroke-width="1"/>'
+        )
+        for index, fill in enumerate((palette["dot1"], palette["dot2"], palette["dot3"])):
+            parts.append(
+                f'<circle cx="{x + 28 + index * 18}" cy="{y + 20}" r="5" fill="{fill}"/>'
+            )
+        text(
+            x + w - 24,
+            y + 26,
+            "coff0xc",
+            13,
+            palette["muted"],
+            MONO,
+            spacing=1.2,
+            anchor="end",
+        )
+        text(x + 40, y + 124, "Coff0xc", 56, palette["ink"], SANS, weight=600)
+        parts.append(
+            f'<rect x="{x + 40}" y="{y + 142}" width="120" height="1" fill="{palette["line"]}"/>'
+        )
+        text(x + 40, y + 186, "role", 13, palette["muted"], MONO, spacing=0.6)
+        text(x + 120, y + 186, "Security Researcher", 18, palette["ink"], SANS)
+        text(x + 40, y + 222, "also", 13, palette["muted"], MONO, spacing=0.6)
+        text(
+            x + 120,
+            y + 222,
+            "Security Engineer  ·  AI Security  ·  AI-enabled Security",
+            16,
+            palette["ink"],
+            SANS,
+        )
+        parts.append(
+            f'<line x1="{x + 700}" y1="{y + 96}" x2="{x + 700}" y2="{y + 248}" '
+            f'stroke="{palette["line"]}" stroke-width="1"/>'
+        )
+        text(x + 732, y + 124, "cve", 13, palette["muted"], MONO, spacing=0.6)
+        text(x + 812, y + 124, "8", 18, palette["ink"], SANS)
+        text(x + 732, y + 186, "lab", 13, palette["muted"], MONO, spacing=0.6)
+        text(x + 812, y + 186, "coff0xc.github.io", 16, palette["ink"], SANS)
+        text(x + 732, y + 222, "code", 13, palette["muted"], MONO, spacing=0.6)
+        text(x + 812, y + 222, "github.com/coff0xc", 16, palette["ink"], SANS)
 
     parts.append("</svg>")
     return "\n".join(parts) + "\n"

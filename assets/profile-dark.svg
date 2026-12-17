@@ -1,15 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="340" viewBox="0 0 1280 340" role="img" aria-labelledby="title desc">
 <title id="title">Coff0xc</title>
 <desc id="desc">Coff0xc. Security researcher. Security engineer, AI security, and AI-enabled security.</desc>
-<rect width="1280" height="420" fill="#101010"/>
-<rect width="8" height="420" fill="#8a8a8a"/>
-<rect x="900" y="0" width="380" height="420" fill="#1c1c1c"/>
-<rect x="948" y="88" width="220" height="8" fill="#2a2a2a"/>
-<rect x="948" y="124" width="164" height="8" fill="#2a2a2a"/>
-<rect x="948" y="160" width="108" height="8" fill="#2a2a2a"/>
-<rect x="948" y="260" width="8" height="72" fill="#2a2a2a"/>
-<text x="56" y="168" fill="#f2f2f2" font-size="76" font-weight="600" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">Coff0xc</text>
-<rect x="56" y="196" width="168" height="1" fill="#6a6a6a"/>
-<text x="56" y="252" fill="#f2f2f2" font-size="22" font-weight="400" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" letter-spacing="0.6">Security Researcher</text>
-<text x="56" y="292" fill="#b0b0b0" font-size="16" font-weight="400" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" letter-spacing="0.2">Security Engineer  ·  AI Security  ·  AI-enabled Security</text>
+<defs>
+<pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+<circle cx="1.2" cy="1.2" r="1" fill="#1c1c1c"/>
+</pattern>
+</defs>
+<rect width="1280" height="340" fill="#0c0c0c"/>
+<rect width="1280" height="340" fill="url(#dots)"/>
+<line x1="24" y1="16" x2="36" y2="16" stroke="#3a3a3a" stroke-width="1"/>
+<line x1="24" y1="16" x2="24" y2="28" stroke="#3a3a3a" stroke-width="1"/>
+<line x1="1256" y1="16" x2="1244" y2="16" stroke="#3a3a3a" stroke-width="1"/>
+<line x1="1256" y1="16" x2="1256" y2="28" stroke="#3a3a3a" stroke-width="1"/>
+<line x1="24" y1="324" x2="36" y2="324" stroke="#3a3a3a" stroke-width="1"/>
+<line x1="24" y1="324" x2="24" y2="312" stroke="#3a3a3a" stroke-width="1"/>
+<line x1="1256" y1="324" x2="1244" y2="324" stroke="#3a3a3a" stroke-width="1"/>
+<line x1="1256" y1="324" x2="1256" y2="312" stroke="#3a3a3a" stroke-width="1"/>
+<rect x="48" y="32" width="1184" height="276" rx="12" fill="#161616" stroke="#3a3a3a" stroke-width="1"/>
+<rect x="48" y="32" width="1184" height="40" rx="12" fill="#1c1c1c"/>
+<rect x="48" y="60" width="1184" height="12" fill="#1c1c1c"/>
+<line x1="48" y1="72" x2="1232" y2="72" stroke="#3a3a3a" stroke-width="1"/>
+<circle cx="76" cy="52" r="5" fill="#6a6a6a"/>
+<circle cx="94" cy="52" r="5" fill="#8a8a8a"/>
+<circle cx="112" cy="52" r="5" fill="#a8a8a8"/>
+<text x="1208" y="58" fill="#b0b0b0" font-size="13" font-weight="400" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, monospace" letter-spacing="1.2" text-anchor="end">coff0xc</text>
+<text x="88" y="156" fill="#f2f2f2" font-size="56" font-weight="600" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">Coff0xc</text>
+<rect x="88" y="174" width="120" height="1" fill="#3a3a3a"/>
+<text x="88" y="218" fill="#b0b0b0" font-size="13" font-weight="400" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.6">role</text>
+<text x="168" y="218" fill="#f2f2f2" font-size="18" font-weight="400" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">Security Researcher</text>
+<text x="88" y="254" fill="#b0b0b0" font-size="13" font-weight="400" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.6">also</text>
+<text x="168" y="254" fill="#f2f2f2" font-size="16" font-weight="400" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">Security Engineer  ·  AI Security  ·  AI-enabled Security</text>
+<line x1="748" y1="128" x2="748" y2="280" stroke="#3a3a3a" stroke-width="1"/>
+<text x="780" y="156" fill="#b0b0b0" font-size="13" font-weight="400" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.6">cve</text>
+<text x="860" y="156" fill="#f2f2f2" font-size="18" font-weight="400" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">8</text>
+<text x="780" y="218" fill="#b0b0b0" font-size="13" font-weight="400" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.6">lab</text>
+<text x="860" y="218" fill="#f2f2f2" font-size="16" font-weight="400" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">coff0xc.github.io</text>
+<text x="780" y="254" fill="#b0b0b0" font-size="13" font-weight="400" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.6">code</text>
+<text x="860" y="254" fill="#f2f2f2" font-size="16" font-weight="400" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">github.com/coff0xc</text>
 </svg>
