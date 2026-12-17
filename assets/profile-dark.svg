@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
-<title id="title">Coff0xc — security researcher</title>
-<desc id="desc">Security researcher, threat hunter, security engineer, and AI security engineer. Test the boundary. Build the defense.</desc>
-<rect width="1200" height="360" fill="#10191f"/>
-<rect width="1200" height="3" fill="#7dfff0"/>
-<text x="64" y="78" fill="#7dfff0" font-size="14" font-weight="600" font-family="Segoe UI, Arial, sans-serif" letter-spacing="3.2">SECURITY RESEARCH</text>
-<text x="60" y="176" fill="#f4f7f6" font-size="92" font-weight="600" font-family="Segoe UI, Arial, sans-serif">Coff0xc</text>
-<text x="64" y="226" fill="#f4f7f6" font-size="28" font-weight="400" font-family="Segoe UI, Arial, sans-serif">Test the boundary. Build the defense.</text>
-<path d="M64 268H280" stroke="#243838" stroke-width="1"/>
-<text x="64" y="312" fill="#8aa29c" font-size="18" font-weight="400" font-family="Segoe UI, Arial, sans-serif">Security researcher   ·   Threat hunter   ·   Security engineer   ·   AI security engineer</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="156" viewBox="0 0 880 156" role="img" aria-labelledby="title desc">
+<title id="title">Coff0xc</title>
+<desc id="desc">Security researcher, threat hunter, security engineer, and AI security engineer.</desc>
+<rect width="880" height="156" fill="#14110e"/>
+<rect x="28" y="36" width="2" height="84" fill="#d4a574"/>
+<text x="48" y="98" fill="#efe7db" font-size="46" font-weight="400" font-family="Georgia, 'Palatino Linotype', Palatino, 'Times New Roman', Times, serif">Coff<tspan font-family="ui-monospace, 'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="42">0</tspan>xc</text>
+<text x="852" y="52" fill="#c4b8a8" font-size="16" font-weight="400" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" text-anchor="end" letter-spacing="0.4">Security researcher</text>
+<text x="852" y="74" fill="#c4b8a8" font-size="16" font-weight="400" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" text-anchor="end" letter-spacing="0.4">Threat hunter</text>
+<text x="852" y="96" fill="#c4b8a8" font-size="16" font-weight="400" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" text-anchor="end" letter-spacing="0.4">Security engineer</text>
+<text x="852" y="118" fill="#c4b8a8" font-size="16" font-weight="400" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" text-anchor="end" letter-spacing="0.4">AI security engineer</text>
 </svg>
