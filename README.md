@@ -22,58 +22,86 @@ Two things sit on top of each other now. GitHub still leaks API keys in the same
 
 <table>
   <tr>
-    <td width="50%">
+    <td valign="top" width="50%">
       <a href="https://github.com/Coff0xc/AutoRedTeam-Orchestrator">
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=Coff0xc&repo=AutoRedTeam-Orchestrator&hide_border=true&bg_color=161616&title_color=f2f2f2&text_color=b0b0b0&icon_color=8a8a8a">
           <img src="https://github-readme-stats.vercel.app/api/pin/?username=Coff0xc&repo=AutoRedTeam-Orchestrator&hide_border=true&bg_color=f4f4f4&title_color=141414&text_color=4a4a4a&icon_color=5c5c5c" alt="AutoRedTeam-Orchestrator">
         </picture>
       </a>
+      <br>
+      <samp>v4.1.0</samp>
+      <br>
+      Two loops. One is a local, read-only look at MCP servers, agent skills, and the AI tools on the same machine. The other is an authorized engagement that has to leave a trail. Default mode does not scan a network you do not own.
     </td>
-    <td width="50%">
+    <td valign="top" width="50%">
       <a href="https://github.com/Coff0xc/catchclaw">
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=Coff0xc&repo=catchclaw&hide_border=true&bg_color=161616&title_color=f2f2f2&text_color=b0b0b0&icon_color=8a8a8a">
           <img src="https://github-readme-stats.vercel.app/api/pin/?username=Coff0xc&repo=catchclaw&hide_border=true&bg_color=f4f4f4&title_color=141414&text_color=4a4a4a&icon_color=5c5c5c" alt="catchclaw">
         </picture>
       </a>
+      <br>
+      <samp>Go · v6.0.1</samp>
+      <br>
+      Self-hosted AI stacks: Dify, LobeChat, Ollama. 25 platform profiles, 412 modules. A hit is not a vulnerability. Written authorization first.
     </td>
   </tr>
   <tr>
-    <td width="50%">
+    <td valign="top" width="50%">
       <a href="https://github.com/Coff0xc/Github-API-scan">
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=Coff0xc&repo=Github-API-scan&hide_border=true&bg_color=161616&title_color=f2f2f2&text_color=b0b0b0&icon_color=8a8a8a">
           <img src="https://github-readme-stats.vercel.app/api/pin/?username=Coff0xc&repo=Github-API-scan&hide_border=true&bg_color=f4f4f4&title_color=141414&text_color=4a4a4a&icon_color=5c5c5c" alt="Github-API-scan">
         </picture>
       </a>
+      <br>
+      Leaked AI keys as <code>(key, base_url)</code> pairs. The question is whether the pair still works. Live checks need <code>--authorized</code>.
     </td>
-    <td width="50%">
+    <td valign="top" width="50%">
       <a href="https://github.com/Coff0xc/LLM-Security-Assessment-Framework">
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=Coff0xc&repo=LLM-Security-Assessment-Framework&hide_border=true&bg_color=161616&title_color=f2f2f2&text_color=b0b0b0&icon_color=8a8a8a">
           <img src="https://github-readme-stats.vercel.app/api/pin/?username=Coff0xc&repo=LLM-Security-Assessment-Framework&hide_border=true&bg_color=f4f4f4&title_color=141414&text_color=4a4a4a&icon_color=5c5c5c" alt="FORGEDAN">
         </picture>
       </a>
+      <br>
+      From <a href="https://arxiv.org/abs/2511.13548">arXiv:2511.13548</a>. YAML suites, evidence matrices, QA receipts, archives you can hash after they leave the machine.
+    </td>
+  </tr>
+  <tr>
+    <td valign="top" width="50%">
+      <a href="https://github.com/Coff0xc/agentharbor"><strong>agentharbor</strong></a>
+      <br>
+      <samp>honeypot</samp>
+      <br>
+      HTTP, SSH, MCP, a fake OpenAI API, planted credentials, encrypted evidence.
+    </td>
+    <td valign="top" width="50%">
+      <a href="https://github.com/Coff0xc/cofflab"><strong>cofflab</strong></a>
+      <br>
+      <samp>public PoCs</samp>
+      <br>
+      Indexed at <a href="https://coff0xc.github.io/cofflab/">coff0xc.github.io/cofflab</a>. Outside KEV and confirmed in-the-wild use, an entry needs a public PoC and CVSS 8.5.
+    </td>
+  </tr>
+  <tr>
+    <td valign="top" width="50%">
+      <a href="https://github.com/Coff0xc/coffee-skill"><strong>coffee-skill</strong></a>
+      <br>
+      <samp>source-available</samp>
+      <br>
+      Eighteen AgentSkills workflows. Not open source. Commercial use needs written permission.
+    </td>
+    <td valign="top" width="50%">
+      <a href="https://github.com/Coff0xc/CTF-MCP"><strong>CTF-MCP</strong></a>
+      <br>
+      <samp>126 tools</samp>
+      <br>
+      CTF tooling over MCP: crypto, web, pwn. Fourteen of the critical ones are gated.
     </td>
   </tr>
 </table>
-
-**[AutoRedTeam](https://github.com/Coff0xc/AutoRedTeam-Orchestrator)** — v4.1.0. A local, read-only look at MCP servers, agent skills, and AI tools on the same machine, and an authorized engagement that has to leave a trail. Default mode does not scan a network you do not own.
-
-**[catchclaw](https://github.com/Coff0xc/catchclaw)** — Go, v6.0.1. Self-hosted AI stacks: Dify, LobeChat, Ollama, 25 platform profiles, 412 modules. A hit is not a vulnerability. Written authorization first.
-
-**[Github-API-scan](https://github.com/Coff0xc/Github-API-scan)** — Leaked AI keys as `(key, base_url)` pairs. The question is whether the pair still works. Live checks need `--authorized`.
-
-**[FORGEDAN](https://github.com/Coff0xc/LLM-Security-Assessment-Framework)** — From [arXiv:2511.13548](https://arxiv.org/abs/2511.13548). YAML suites, evidence matrices, QA receipts, archives you can hash after they leave the machine.
-
-**[agentharbor](https://github.com/Coff0xc/agentharbor)** — Honeypot. HTTP, SSH, MCP, a fake OpenAI API, planted credentials, encrypted evidence.
-
-**[cofflab](https://github.com/Coff0xc/cofflab)** — Public PoCs, indexed at [coff0xc.github.io/cofflab](https://coff0xc.github.io/cofflab/). Outside KEV and confirmed in-the-wild use, an entry needs a public PoC and CVSS 8.5.
-
-**[coffee-skill](https://github.com/Coff0xc/coffee-skill)** — Eighteen AgentSkills workflows. Source-available, not open source.
-
-**[CTF-MCP](https://github.com/Coff0xc/CTF-MCP)** — 126 CTF tools over MCP. Fourteen of the critical ones are gated.
 
 ## CVE
 
