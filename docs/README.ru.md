@@ -2,163 +2,67 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../assets/profile-mobile-dark.svg">
   <source media="(max-width: 600px)" srcset="../assets/profile-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../assets/profile-dark.svg">
-  <img src="../assets/profile-light.svg" width="1200" alt="Coff0xc. Проверять границы. Создавать защиту.">
+  <img src="../assets/profile-light.svg" width="1200" alt="Coff0xc. Исследователь безопасности, охотник, инженер, безопасность AI.">
 </picture>
 
 <p align="center">
-  <a href="https://coff0xc.github.io/"><img alt="Сайт" src="https://img.shields.io/badge/Сайт-coff0xc.github.io-0b7360?style=for-the-badge&labelColor=142d2b"></a>
-  <a href="../README.md"><img alt="English" src="https://img.shields.io/badge/English-README-142d2b?style=for-the-badge&labelColor=0b7360"></a>
-  <a href="README.zh-CN.md"><img alt="简体中文" src="https://img.shields.io/badge/简体中文-docs-142d2b?style=for-the-badge&labelColor=0b7360"></a>
-</p>
-
-<p align="center">
+  <a href="https://coff0xc.github.io/">Сайт</a>
+  &nbsp;·&nbsp;
+  <a href="../README.md">English</a>
+  &nbsp;·&nbsp;
+  <a href="README.zh-CN.md">简体中文</a>
+  &nbsp;·&nbsp;
   <a href="mailto:Coff0xc@protonmail.com">Coff0xc@protonmail.com</a>
 </p>
 
-Мне важно место, где ответ модели становится вызовом инструмента, правом или доступом к данным. Без письменных границ я не тестирую.
+Я исследователь безопасности. Охочусь и пишу инструменты, которыми охочусь. В последние годы это в основном безопасность AI: модель, агент вокруг неё и MCP-сервер, который агенту разрешено вызывать.
 
-## Фокус
+Меня занимает не удачный промпт. Продукт берёт фразу модели и считает её решением. Фраза становится вызовом инструмента, вызов становится правом, право дотягивается до файла, ключа или другой машины. Я проверяю эту цепочку. И хочу, чтобы следующий человек мог прогнать её ещё раз, не полагаясь на мой пересказ.
 
-<table>
-<tr>
-<td width="33%" valign="top">
+Без письменных границ я не начинаю.
 
-**01 · Модель → агент**
+## Куда смотрю
 
-Инъекции в промпт и перехват агента. Фраза «так нельзя» — не контроль.
+**От модели к агенту.** Инъекции в промпт и перехват. Меня интересует случай, когда «так нельзя» сочли границей. Это не контроль.
 
-</td>
-<td width="33%" valign="top">
+**От агента к инструменту.** Здесь MCP перестаёт быть схемой. Клиент решает, является ли описание инструмента самим инструментом, надо ли грузить отравленное описание и стоит ли подтверждение на пути вызова. Это три разных решения. Многие поставки схлопывают их в одно.
 
-**02 · Агент → инструмент**
-
-Доверяет ли MCP описанию инструмента, не подменено ли оно, и можно ли обойти подтверждение.
-
-</td>
-<td width="33%" valign="top">
-
-**03 · Инструмент → среда**
-
-Кто имеет право действовать, куда утекают секреты, SSRF, и можно ли потом проверить след запуска.
-
-</td>
-</tr>
-</table>
-
-## Когда это находка
-
-<table>
-<tr>
-<td width="33%" valign="top">
-
-**Границы**
-
-Без письменного объёма я не начинаю.
-
-</td>
-<td width="33%" valign="top">
-
-**Повтор**
-
-Если нельзя прогнать ещё раз, я это не оставляю.
-
-</td>
-<td width="33%" valign="top">
-
-**Отчёт**
-
-Влияние, что менять и как проверить — в одной записке.
-
-</td>
-</tr>
-</table>
+**От инструмента к машине.** Кто имеет право действовать, не лежит ли секрет там, где инструмент его прочитает, не уходит ли SSRF из настройки модели или инструмента загрузки, и что осталось в записи запуска. Если я не могу показать запрос и то, чего он коснулся, находку не оставляю.
 
 ## Что делаю
 
-<table>
-<tr>
-<td width="50%" valign="top">
+### [AutoRedTeam](https://github.com/Coff0xc/AutoRedTeam-Orchestrator)
 
-<a href="https://github.com/Coff0xc/AutoRedTeam-Orchestrator"><b>AutoRedTeam</b></a>
-<img alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white">
+Локальная оценка MCP-сервера или AI-приложения, которое вам разрешено проверять. Обходит поверхность атаки на этой машине и не отдаёт результат, пока тот не пройдёт проверку доказательств. Я написал его, потому что «модель нашла проблему» нельзя отдать человеку, которому это чинить.
 
-Локальная оценка поверхности атаки MCP и AI. Находку оставляю только если она проходит проверку доказательств.
+### [catchclaw](https://github.com/Coff0xc/catchclaw)
 
-</td>
-<td width="50%" valign="top">
+Go. Для самостоятельно развёрнутых платформ AI: Dify, LobeChat, Ollama и остальные из README того репозитория. Подразумевается, что письменное разрешение на хост уже есть. Если его нет, это не тот инструмент.
 
-<a href="https://github.com/Coff0xc/catchclaw"><b>catchclaw</b></a>
-<img alt="Go" src="https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white">
+### [FORGEDAN](https://github.com/Coff0xc/LLM-Security-Assessment-Framework)
 
-Проверка самостоятельно развёрнутых платформ AI и LLM.
+Оценка безопасности LLM, собранная вокруг передачи результата, а не демонстрации. Наборы можно прогнать снова, пакет доказательств можно проследить, архив можно проверить. Сверху Vue-панель, чтобы запуск не был только каталогом логов.
 
-</td>
-</tr>
-<tr>
-<td valign="top">
+### [agentharbor](https://github.com/Coff0xc/agentharbor)
 
-<a href="https://github.com/Coff0xc/LLM-Security-Assessment-Framework"><b>FORGEDAN</b></a>
-<img alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white">
+Ловушка, не детектор. HTTP, SSH, MCP и поддельный OpenAI API. Подкладывает учётные данные, шифрует запись и может работать как узел с центром. Пишет, кто её трогал. Не пытается решить, была ли это модель.
 
-Тесты безопасности LLM, которые заканчиваются отчётом. Его можно прогнать ещё раз.
+### [Github-API-scan](https://github.com/Coff0xc/Github-API-scan)
 
-</td>
-<td valign="top">
+Идёт по дереву GitHub или локального git в заданных границах и ищет ключи AI API. Рядом с ключом сохраняет адрес релея и проверяет, отвечает ли ключ. Панель лежит в репозитории.
 
-<a href="https://github.com/Coff0xc/agentharbor"><b>agentharbor</b></a>
-<img alt="Go" src="https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white">
+### [CTF-MCP](https://github.com/Coff0xc/CTF-MCP)
 
-Ловушки для HTTP, SSH, MCP и поддельных AI API.
+MCP-сервер для CTF: веб, криптография и pwn. Инструментов достаточно, чтобы отдать модели вызов, а не вставлять команду руками.
 
-</td>
-</tr>
-<tr>
-<td valign="top">
+### [cofflab](https://github.com/Coff0xc/cofflab)
 
-<a href="https://github.com/Coff0xc/Github-API-scan"><b>Github-API-scan</b></a>
-<img alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white">
-
-Ищет раскрытые ключи AI API в согласованных границах и проверяет, отвечает ли ключ.
-
-</td>
-<td valign="top">
-
-<a href="https://github.com/Coff0xc/CTF-MCP"><b>CTF-MCP</b></a>
-<img alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white">
-
-Инструменты MCP для CTF.
-
-</td>
-</tr>
-<tr>
-<td valign="top">
-
-<a href="https://github.com/Coff0xc/cofflab"><b>cofflab</b></a>
-<img alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white">
-
-Публичные PoC, которые я сначала читаю. Часть прогоняю в песочнице.
-
-</td>
-<td valign="top">
-
-<a href="mailto:Coff0xc@protonmail.com"><b>Почта</b></a>
-
-Coff0xc@protonmail.com
-
-</td>
-</tr>
-</table>
+Полка публичных PoC. Запись попадает в указатель только после того, как я её прочитаю. Часть воспроизвожу в песочнице. Указатель на английском, китайском и японском. Непрочитанное на обычной машине я не запускаю.
 
 ## CVE
 
-<p align="center">
-  <a href="https://www.cve.org/CVERecord?id=CVE-2026-145660"><img alt="CVE-2026-145660" src="https://img.shields.io/badge/CVE--2026--145660-0b7360?style=for-the-badge&labelColor=142d2b"></a>
-  <a href="https://www.cve.org/CVERecord?id=CVE-2026-145661"><img alt="CVE-2026-145661" src="https://img.shields.io/badge/CVE--2026--145661-0b7360?style=for-the-badge&labelColor=142d2b"></a>
-  <a href="https://www.cve.org/CVERecord?id=CVE-2026-145662"><img alt="CVE-2026-145662" src="https://img.shields.io/badge/CVE--2026--145662-0b7360?style=for-the-badge&labelColor=142d2b"></a>
-  <a href="https://www.cve.org/CVERecord?id=CVE-2026-151914"><img alt="CVE-2026-151914" src="https://img.shields.io/badge/CVE--2026--151914-0b7360?style=for-the-badge&labelColor=142d2b"></a>
-  <br>
-  <a href="https://www.cve.org/CVERecord?id=CVE-2026-151915"><img alt="CVE-2026-151915" src="https://img.shields.io/badge/CVE--2026--151915-0b7360?style=for-the-badge&labelColor=142d2b"></a>
-  <a href="https://www.cve.org/CVERecord?id=CVE-2026-151916"><img alt="CVE-2026-151916" src="https://img.shields.io/badge/CVE--2026--151916-0b7360?style=for-the-badge&labelColor=142d2b"></a>
-  <a href="https://www.cve.org/CVERecord?id=CVE-2026-151928"><img alt="CVE-2026-151928" src="https://img.shields.io/badge/CVE--2026--151928-0b7360?style=for-the-badge&labelColor=142d2b"></a>
-  <a href="https://www.cve.org/CVERecord?id=CVE-2026-151929"><img alt="CVE-2026-151929" src="https://img.shields.io/badge/CVE--2026--151929-0b7360?style=for-the-badge&labelColor=142d2b"></a>
-</p>
+Номера по работе над ARTEX:
+
+[CVE-2026-145660](https://www.cve.org/CVERecord?id=CVE-2026-145660) · [CVE-2026-145661](https://www.cve.org/CVERecord?id=CVE-2026-145661) · [CVE-2026-145662](https://www.cve.org/CVERecord?id=CVE-2026-145662) · [CVE-2026-151914](https://www.cve.org/CVERecord?id=CVE-2026-151914) · [CVE-2026-151915](https://www.cve.org/CVERecord?id=CVE-2026-151915) · [CVE-2026-151916](https://www.cve.org/CVERecord?id=CVE-2026-151916) · [CVE-2026-151928](https://www.cve.org/CVERecord?id=CVE-2026-151928) · [CVE-2026-151929](https://www.cve.org/CVERecord?id=CVE-2026-151929)
+
+Если есть система и согласованные границы, пишите на [Coff0xc@protonmail.com](mailto:Coff0xc@protonmail.com). Сайт: [coff0xc.github.io](https://coff0xc.github.io/).

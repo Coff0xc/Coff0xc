@@ -2,163 +2,67 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../assets/profile-mobile-dark.svg">
   <source media="(max-width: 600px)" srcset="../assets/profile-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../assets/profile-dark.svg">
-  <img src="../assets/profile-light.svg" width="1200" alt="Coff0xc。测试边界，构建防御。">
+  <img src="../assets/profile-light.svg" width="1200" alt="Coff0xc。安全研究员，威胁狩猎，安全开发，AI 安全。">
 </picture>
 
 <p align="center">
-  <a href="https://coff0xc.github.io/"><img alt="个人网站" src="https://img.shields.io/badge/网站-coff0xc.github.io-0b7360?style=for-the-badge&labelColor=142d2b"></a>
-  <a href="../README.md"><img alt="English" src="https://img.shields.io/badge/English-README-142d2b?style=for-the-badge&labelColor=0b7360"></a>
-  <a href="README.ru.md"><img alt="Русский" src="https://img.shields.io/badge/Русский-docs-142d2b?style=for-the-badge&labelColor=0b7360"></a>
-</p>
-
-<p align="center">
+  <a href="https://coff0xc.github.io/">个人网站</a>
+  &nbsp;·&nbsp;
+  <a href="../README.md">English</a>
+  &nbsp;·&nbsp;
+  <a href="README.ru.md">Русский</a>
+  &nbsp;·&nbsp;
   <a href="mailto:Coff0xc@protonmail.com">Coff0xc@protonmail.com</a>
 </p>
 
-我看的是模型输出变成工具调用、权限，或者摸到数据的那一下。没有书面范围，我不测。
+我做安全研究，也做威胁狩猎，工具是自己写的。这几年主要落在 AI 上：模型、套在模型外面的 Agent，以及 Agent 被允许去调的 MCP。
 
-## 关注
-
-<table>
-<tr>
-<td width="33%" valign="top">
-
-**01 · 模型 → Agent**
-
-提示词注入和 Agent 劫持。跟模型说“不许”不算控制。
-
-</td>
-<td width="33%" valign="top">
-
-**02 · Agent → 工具**
-
-MCP 信不信工具描述、描述会不会被投毒、审批能不能被绕过。
-
-</td>
-<td width="33%" valign="top">
-
-**03 · 工具 → 环境**
-
-谁有权动手、密钥从哪漏、SSRF，以及这次运行留下的证据还能不能核对。
-
-</td>
-</tr>
-</table>
-
-## 什么才算一条发现
-
-<table>
-<tr>
-<td width="33%" valign="top">
-
-**范围**
+我反复碰到的不是一句巧妙的提示词。产品把模型吐出来的一句话当成决定。这句话变成工具调用，工具调用变成权限，权限再摸到文件、密钥或者另一台机器。我测的是这条链。我也希望下一个人不用听我口述，就能再跑一遍。
 
 没有书面范围，我不开始。
 
-</td>
-<td width="33%" valign="top">
+## 我在看的地方
 
-**复现**
+**从模型到 Agent。** 提示词注入和劫持。我在意的失败是：有人跟模型说了“不许”，产品就把这句话当成边界。那不是控制。
 
-不能再跑一遍的结论，我不留。
+**从 Agent 到工具。** MCP 到了这里就不是一张图了。客户端得决定：工具描述是不是这个工具、被投过毒的描述该不该加载、审批到底在不在调用路径上。这是三件不同的事。很多部署把它们当成一件。
 
-</td>
-<td width="33%" valign="top">
+**从工具到机器。** 谁有权动手，密钥是不是就放在工具读得到的地方，模型配置或抓取工具会不会打出 SSRF，以及这次运行留下了什么记录。我拿不出请求和它碰到的东西，这条发现我不留。
 
-**报告**
+## 我在做的
 
-影响、改哪里、怎么验收，写在同一处。
+### [AutoRedTeam](https://github.com/Coff0xc/AutoRedTeam-Orchestrator)
 
-</td>
-</tr>
-</table>
+本地评估，对象是你有权测试的 MCP 服务或 AI 应用。它在那台机器上走攻击面，结论过不了证据门禁就不会交出去。我写它，是因为“模型说发现了问题”没法交给要修的人再跑一遍。
 
-## 在做的
+### [catchclaw](https://github.com/Coff0xc/catchclaw)
 
-<table>
-<tr>
-<td width="50%" valign="top">
+Go。对着自托管的 AI 平台，Dify、LobeChat、Ollama，以及那个仓库 README 里列的其他平台。前提是你已经有那台主机的书面许可。没有许可，就不是这个工具该用的场合。
 
-<a href="https://github.com/Coff0xc/AutoRedTeam-Orchestrator"><b>AutoRedTeam</b></a>
-<img alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white">
+### [FORGEDAN](https://github.com/Coff0xc/LLM-Security-Assessment-Framework)
 
-本地看 MCP 和 AI 的攻击面。过不了证据门禁的结论我不留。
+LLM 安全评估，重心在交付，不在演示。套件能再跑，证据包能追溯，归档能校验。上面有一个 Vue 面板，这样一次运行不只是一目录日志。
 
-</td>
-<td width="50%" valign="top">
+### [agentharbor](https://github.com/Coff0xc/agentharbor)
 
-<a href="https://github.com/Coff0xc/catchclaw"><b>catchclaw</b></a>
-<img alt="Go" src="https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white">
+蜜罐，不是检测器。HTTP、SSH、MCP，还有一个假的 OpenAI 接口。它埋凭证，把记录加密，可以做成一个中心加节点。它写下谁碰过它。它不去判断对方是不是模型。
 
-查自托管的 AI 和 LLM 平台。
+### [Github-API-scan](https://github.com/Coff0xc/Github-API-scan)
 
-</td>
-</tr>
-<tr>
-<td valign="top">
+在你划定的 GitHub 或本地 git 树里找 AI API 密钥。找到以后，把旁边的中转地址留下来，再看这把密钥还能不能用。面板在仓库里。
 
-<a href="https://github.com/Coff0xc/LLM-Security-Assessment-Framework"><b>FORGEDAN</b></a>
-<img alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white">
+### [CTF-MCP](https://github.com/Coff0xc/CTF-MCP)
 
-LLM 安全测试，最后是一份能再跑一遍的报告。
+打 CTF 用的 MCP 服务，覆盖 Web、密码和 Pwn。工具够多，我可以把一次调用交给模型，不用自己把命令贴过去。
 
-</td>
-<td valign="top">
+### [cofflab](https://github.com/Coff0xc/cofflab)
 
-<a href="https://github.com/Coff0xc/agentharbor"><b>agentharbor</b></a>
-<img alt="Go" src="https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white">
-
-HTTP、SSH、MCP 和假 AI 接口的蜜罐。
-
-</td>
-</tr>
-<tr>
-<td valign="top">
-
-<a href="https://github.com/Coff0xc/Github-API-scan"><b>Github-API-scan</b></a>
-<img alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white">
-
-在约定范围内找暴露的 AI API 密钥，看它还能不能用。
-
-</td>
-<td valign="top">
-
-<a href="https://github.com/Coff0xc/CTF-MCP"><b>CTF-MCP</b></a>
-<img alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white">
-
-打 CTF 用的 MCP 工具。
-
-</td>
-</tr>
-<tr>
-<td valign="top">
-
-<a href="https://github.com/Coff0xc/cofflab"><b>cofflab</b></a>
-<img alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white">
-
-我收的公开 PoC。先读，有的放进沙箱再跑。
-
-</td>
-<td valign="top">
-
-<a href="mailto:Coff0xc@protonmail.com"><b>邮箱</b></a>
-
-Coff0xc@protonmail.com
-
-</td>
-</tr>
-</table>
+公开 PoC 的架子。一条进索引之前我先读。有的会在沙箱里复现。索引有英、中、日三语。没读过的条目，我不会在日常机器上跑。
 
 ## CVE
 
-<p align="center">
-  <a href="https://www.cve.org/CVERecord?id=CVE-2026-145660"><img alt="CVE-2026-145660" src="https://img.shields.io/badge/CVE--2026--145660-0b7360?style=for-the-badge&labelColor=142d2b"></a>
-  <a href="https://www.cve.org/CVERecord?id=CVE-2026-145661"><img alt="CVE-2026-145661" src="https://img.shields.io/badge/CVE--2026--145661-0b7360?style=for-the-badge&labelColor=142d2b"></a>
-  <a href="https://www.cve.org/CVERecord?id=CVE-2026-145662"><img alt="CVE-2026-145662" src="https://img.shields.io/badge/CVE--2026--145662-0b7360?style=for-the-badge&labelColor=142d2b"></a>
-  <a href="https://www.cve.org/CVERecord?id=CVE-2026-151914"><img alt="CVE-2026-151914" src="https://img.shields.io/badge/CVE--2026--151914-0b7360?style=for-the-badge&labelColor=142d2b"></a>
-  <br>
-  <a href="https://www.cve.org/CVERecord?id=CVE-2026-151915"><img alt="CVE-2026-151915" src="https://img.shields.io/badge/CVE--2026--151915-0b7360?style=for-the-badge&labelColor=142d2b"></a>
-  <a href="https://www.cve.org/CVERecord?id=CVE-2026-151916"><img alt="CVE-2026-151916" src="https://img.shields.io/badge/CVE--2026--151916-0b7360?style=for-the-badge&labelColor=142d2b"></a>
-  <a href="https://www.cve.org/CVERecord?id=CVE-2026-151928"><img alt="CVE-2026-151928" src="https://img.shields.io/badge/CVE--2026--151928-0b7360?style=for-the-badge&labelColor=142d2b"></a>
-  <a href="https://www.cve.org/CVERecord?id=CVE-2026-151929"><img alt="CVE-2026-151929" src="https://img.shields.io/badge/CVE--2026--151929-0b7360?style=for-the-badge&labelColor=142d2b"></a>
-</p>
+ARTEX 上的这些编号：
+
+[CVE-2026-145660](https://www.cve.org/CVERecord?id=CVE-2026-145660) · [CVE-2026-145661](https://www.cve.org/CVERecord?id=CVE-2026-145661) · [CVE-2026-145662](https://www.cve.org/CVERecord?id=CVE-2026-145662) · [CVE-2026-151914](https://www.cve.org/CVERecord?id=CVE-2026-151914) · [CVE-2026-151915](https://www.cve.org/CVERecord?id=CVE-2026-151915) · [CVE-2026-151916](https://www.cve.org/CVERecord?id=CVE-2026-151916) · [CVE-2026-151928](https://www.cve.org/CVERecord?id=CVE-2026-151928) · [CVE-2026-151929](https://www.cve.org/CVERecord?id=CVE-2026-151929)
+
+有系统和范围的话，写信到 [Coff0xc@protonmail.com](mailto:Coff0xc@protonmail.com)。网站是 [coff0xc.github.io](https://coff0xc.github.io/)。

@@ -2,175 +2,67 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/profile-mobile-dark.svg">
   <source media="(max-width: 600px)" srcset="assets/profile-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg">
-  <img src="assets/profile-light.svg" width="1200" alt="Coff0xc. Test the boundary. Build the defense.">
+  <img src="assets/profile-light.svg" width="1200" alt="Coff0xc. Security researcher, threat hunter, security engineer, AI security engineer.">
 </picture>
 
 <p align="center">
-  <a href="https://coff0xc.github.io/"><img alt="Website" src="https://img.shields.io/badge/Website-coff0xc.github.io-0b7360?style=for-the-badge&labelColor=142d2b"></a>
-  <a href="docs/README.zh-CN.md"><img alt="简体中文" src="https://img.shields.io/badge/简体中文-docs-142d2b?style=for-the-badge&labelColor=0b7360"></a>
-  <a href="docs/README.ru.md"><img alt="Русский" src="https://img.shields.io/badge/Русский-docs-142d2b?style=for-the-badge&labelColor=0b7360"></a>
-</p>
-
-<p align="center">
+  <a href="https://coff0xc.github.io/">Website</a>
+  &nbsp;·&nbsp;
+  <a href="docs/README.zh-CN.md">简体中文</a>
+  &nbsp;·&nbsp;
+  <a href="docs/README.ru.md">Русский</a>
+  &nbsp;·&nbsp;
   <a href="mailto:Coff0xc@protonmail.com">Coff0xc@protonmail.com</a>
 </p>
 
-I look at the moment a model's output becomes a tool call, a permission, or access to data. I don't test without a written scope.
+I'm a security researcher. I hunt, and I write the tools I hunt with. A lot of that work is now AI security: the model, the agent wrapped around it, and the MCP server the agent is allowed to call.
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=Coff0xc&show_icons=true&hide_border=true&bg_color=10191f&title_color=7dfff0&text_color=c5d5d1&icon_color=7dfff0&hide=issues,contribs">
-    <img width="480" alt="GitHub stats" src="https://github-readme-stats.vercel.app/api?username=Coff0xc&show_icons=true&hide_border=true&bg_color=f3f7f5&title_color=0b7360&text_color=142d2b&icon_color=0b7360&hide=issues,contribs">
-  </picture>
-  &nbsp;
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=Coff0xc&layout=compact&hide_border=true&bg_color=10191f&title_color=7dfff0&text_color=c5d5d1&langs_count=6">
-    <img width="340" alt="Languages" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Coff0xc&layout=compact&hide_border=true&bg_color=f3f7f5&title_color=0b7360&text_color=142d2b&langs_count=6">
-  </picture>
-</p>
+What I keep running into is not a clever prompt. A product takes a sentence from the model and treats it as a decision. The sentence becomes a tool call, the tool call becomes a permission, and the permission reaches a file, a key, or another host. I test that chain. I also want the next person to be able to run it again without taking my word for it.
 
-## Focus
+I don't start without a written scope.
 
-<table>
-<tr>
-<td width="33%" valign="top">
+## Where I look
 
-**01 · Model → agent**
+**From the model to the agent.** Prompt injection and hijacking. The failure I care about is an instruction that was never a control: someone told the model not to, and the product treated that sentence as the boundary.
 
-Prompt injection and agent hijacking. Telling the model not to do something is not a control.
+**From the agent to the tool.** This is where MCP stops being a diagram. The client has to decide whether a tool description is the tool, whether a poisoned description should be loaded, and whether an approval is actually on the path. Those are three different decisions. A lot of deployments collapse them into one.
 
-</td>
-<td width="33%" valign="top">
+**From the tool to the machine.** Who is allowed to act, where a secret is sitting when the tool can read it, SSRF out of a model setting or a fetch tool, and the record of what ran. If I can't show the request and what it touched, I don't keep the finding.
 
-**02 · Agent → tool**
+## What I ship
 
-Whether an MCP client trusts a tool description, whether that description was poisoned, and whether an approval can be skipped.
+### [AutoRedTeam](https://github.com/Coff0xc/AutoRedTeam-Orchestrator)
 
-</td>
-<td width="33%" valign="top">
+Local assessment for an MCP server or an AI app you are allowed to test. It walks the attack surface on that machine, and a result does not leave the tool unless it passes an evidence gate. I built it because "the model found an issue" is not something the person who has to fix it can rerun.
 
-**03 · Tool → environment**
+### [catchclaw](https://github.com/Coff0xc/catchclaw)
 
-Who is allowed to act, where a secret leaks, SSRF, and whether the run left evidence you can check.
+Go. For self-hosted AI platforms: Dify, LobeChat, Ollama, and the others listed in that repo. It assumes you already have written permission for the host. If you don't, this is the wrong tool.
 
-</td>
-</tr>
-</table>
+### [FORGEDAN](https://github.com/Coff0xc/LLM-Security-Assessment-Framework)
 
-## Before I call it a finding
+LLM security assessment aimed at the handoff, not the demo. Suites you can run again, an evidence pack you can trace, an archive you can check. A Vue dashboard sits on top so the run isn't only a directory of logs.
 
-<table>
-<tr>
-<td width="33%" valign="top">
+### [agentharbor](https://github.com/Coff0xc/agentharbor)
 
-**Scope**
+A honeypot, not a detector. HTTP, SSH, MCP, and a fake OpenAI API. It plants credentials, encrypts what it records, and can run as a hub with nodes. It writes down what touched it. It does not try to decide whether the caller was a model.
 
-Nothing starts without a written scope.
+### [Github-API-scan](https://github.com/Coff0xc/Github-API-scan)
 
-</td>
-<td width="33%" valign="top">
+Walks a GitHub or local git tree you scoped, looking for AI API keys. When it finds one, it keeps the relay URL that was next to the key and checks whether the key still answers. The dashboard is in the repo.
 
-**Reproduce**
+### [CTF-MCP](https://github.com/Coff0xc/CTF-MCP)
 
-If I can't run it again, it doesn't stay.
+An MCP server for CTF work: web, crypto, and pwn. Enough tools that I can hand the model a call instead of pasting the command myself.
 
-</td>
-<td width="33%" valign="top">
+### [cofflab](https://github.com/Coff0xc/cofflab)
 
-**Report**
-
-Impact, what to change, and how to check the change go in the same note.
-
-</td>
-</tr>
-</table>
-
-## Projects
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-<a href="https://github.com/Coff0xc/AutoRedTeam-Orchestrator"><b>AutoRedTeam</b></a>
-<img alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white">
-
-Local attack-surface checks for MCP and AI. A finding stays only if it clears the evidence gate.
-
-</td>
-<td width="50%" valign="top">
-
-<a href="https://github.com/Coff0xc/catchclaw"><b>catchclaw</b></a>
-<img alt="Go" src="https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white">
-
-Checks for self-hosted AI and LLM platforms.
-
-</td>
-</tr>
-<tr>
-<td valign="top">
-
-<a href="https://github.com/Coff0xc/LLM-Security-Assessment-Framework"><b>FORGEDAN</b></a>
-<img alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white">
-
-LLM security tests that finish as a report you can run again.
-
-</td>
-<td valign="top">
-
-<a href="https://github.com/Coff0xc/agentharbor"><b>agentharbor</b></a>
-<img alt="Go" src="https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white">
-
-Honeypots for HTTP, SSH, MCP, and fake AI APIs.
-
-</td>
-</tr>
-<tr>
-<td valign="top">
-
-<a href="https://github.com/Coff0xc/Github-API-scan"><b>Github-API-scan</b></a>
-<img alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white">
-
-Finds exposed AI API keys in a scoped tree, and checks whether the key still answers.
-
-</td>
-<td valign="top">
-
-<a href="https://github.com/Coff0xc/CTF-MCP"><b>CTF-MCP</b></a>
-<img alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white">
-
-MCP tools for CTF work.
-
-</td>
-</tr>
-<tr>
-<td valign="top">
-
-<a href="https://github.com/Coff0xc/cofflab"><b>cofflab</b></a>
-<img alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white">
-
-Public PoCs I read first. Some of them I rerun in a sandbox.
-
-</td>
-<td valign="top">
-
-<a href="mailto:Coff0xc@protonmail.com"><b>Email</b></a>
-
-Coff0xc@protonmail.com
-
-</td>
-</tr>
-</table>
+A shelf of public PoCs. I read an entry before it goes in the index. Some of them I reproduce in a sandbox. The index is in English, Chinese, and Japanese. I don't execute an unreviewed entry on a normal machine.
 
 ## CVE
 
-<p align="center">
-  <a href="https://www.cve.org/CVERecord?id=CVE-2026-145660"><img alt="CVE-2026-145660" src="https://img.shields.io/badge/CVE--2026--145660-0b7360?style=for-the-badge&labelColor=142d2b"></a>
-  <a href="https://www.cve.org/CVERecord?id=CVE-2026-145661"><img alt="CVE-2026-145661" src="https://img.shields.io/badge/CVE--2026--145661-0b7360?style=for-the-badge&labelColor=142d2b"></a>
-  <a href="https://www.cve.org/CVERecord?id=CVE-2026-145662"><img alt="CVE-2026-145662" src="https://img.shields.io/badge/CVE--2026--145662-0b7360?style=for-the-badge&labelColor=142d2b"></a>
-  <a href="https://www.cve.org/CVERecord?id=CVE-2026-151914"><img alt="CVE-2026-151914" src="https://img.shields.io/badge/CVE--2026--151914-0b7360?style=for-the-badge&labelColor=142d2b"></a>
-  <br>
-  <a href="https://www.cve.org/CVERecord?id=CVE-2026-151915"><img alt="CVE-2026-151915" src="https://img.shields.io/badge/CVE--2026--151915-0b7360?style=for-the-badge&labelColor=142d2b"></a>
-  <a href="https://www.cve.org/CVERecord?id=CVE-2026-151916"><img alt="CVE-2026-151916" src="https://img.shields.io/badge/CVE--2026--151916-0b7360?style=for-the-badge&labelColor=142d2b"></a>
-  <a href="https://www.cve.org/CVERecord?id=CVE-2026-151928"><img alt="CVE-2026-151928" src="https://img.shields.io/badge/CVE--2026--151928-0b7360?style=for-the-badge&labelColor=142d2b"></a>
-  <a href="https://www.cve.org/CVERecord?id=CVE-2026-151929"><img alt="CVE-2026-151929" src="https://img.shields.io/badge/CVE--2026--151929-0b7360?style=for-the-badge&labelColor=142d2b"></a>
-</p>
+From the ARTEX work:
+
+[CVE-2026-145660](https://www.cve.org/CVERecord?id=CVE-2026-145660) · [CVE-2026-145661](https://www.cve.org/CVERecord?id=CVE-2026-145661) · [CVE-2026-145662](https://www.cve.org/CVERecord?id=CVE-2026-145662) · [CVE-2026-151914](https://www.cve.org/CVERecord?id=CVE-2026-151914) · [CVE-2026-151915](https://www.cve.org/CVERecord?id=CVE-2026-151915) · [CVE-2026-151916](https://www.cve.org/CVERecord?id=CVE-2026-151916) · [CVE-2026-151928](https://www.cve.org/CVERecord?id=CVE-2026-151928) · [CVE-2026-151929](https://www.cve.org/CVERecord?id=CVE-2026-151929)
+
+If you have a system and a scope, write to [Coff0xc@protonmail.com](mailto:Coff0xc@protonmail.com). The site is [coff0xc.github.io](https://coff0xc.github.io/).
