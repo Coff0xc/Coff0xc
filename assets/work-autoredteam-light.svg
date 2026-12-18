@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="118" viewBox="0 0 400 118" role="img" aria-labelledby="title desc">
+<title id="title">AutoRedTeam</title>
+<desc id="desc">AutoRedTeam. v4.1.0. Two loops: a local read-only look at MCP, skills, and AI tools; an authorized run that leaves a trail.</desc>
+<rect width="400" height="118" rx="8" fill="#f4f4f4" stroke="#c4c4c4" stroke-width="1"/>
+<text x="20" y="38" fill="#141414" font-size="16" font-weight="600" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">AutoRedTeam</text>
+<text x="380" y="38" fill="#4a4a4a" font-size="12" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, monospace" text-anchor="end">v4.1.0</text>
+<text x="20" y="70" fill="#4a4a4a" font-size="13" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">Two loops: a local read-only look at MCP, skills,</text>
+<text x="20" y="92" fill="#4a4a4a" font-size="13" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">and AI tools; an authorized run that leaves a trail.</text>
+</svg>

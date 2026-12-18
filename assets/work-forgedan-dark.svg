@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="118" viewBox="0 0 400 118" role="img" aria-labelledby="title desc">
+<title id="title">FORGEDAN</title>
+<desc id="desc">FORGEDAN. arXiv:2511.13548. YAML suites, evidence matrices, QA receipts, archives you can hash after they leave the machine.</desc>
+<rect width="400" height="118" rx="8" fill="#161616" stroke="#3a3a3a" stroke-width="1"/>
+<text x="20" y="38" fill="#f2f2f2" font-size="16" font-weight="600" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">FORGEDAN</text>
+<text x="380" y="38" fill="#b0b0b0" font-size="12" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, monospace" text-anchor="end">arXiv:2511.13548</text>
+<text x="20" y="70" fill="#b0b0b0" font-size="13" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">YAML suites, evidence matrices, QA receipts,</text>
+<text x="20" y="92" fill="#b0b0b0" font-size="13" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">archives you can hash after they leave the machine.</text>
+</svg>

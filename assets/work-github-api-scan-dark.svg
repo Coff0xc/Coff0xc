@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="118" viewBox="0 0 400 118" role="img" aria-labelledby="title desc">
+<title id="title">Github-API-scan</title>
+<desc id="desc">Github-API-scan. API keys. Leaked AI keys as (key, base_url) pairs. Live checks need --authorized.</desc>
+<rect width="400" height="118" rx="8" fill="#161616" stroke="#3a3a3a" stroke-width="1"/>
+<text x="20" y="38" fill="#f2f2f2" font-size="16" font-weight="600" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">Github-API-scan</text>
+<text x="380" y="38" fill="#b0b0b0" font-size="12" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, monospace" text-anchor="end">API keys</text>
+<text x="20" y="70" fill="#b0b0b0" font-size="13" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">Leaked AI keys as (key, base_url) pairs.</text>
+<text x="20" y="92" fill="#b0b0b0" font-size="13" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">Live checks need --authorized.</text>
+</svg>
