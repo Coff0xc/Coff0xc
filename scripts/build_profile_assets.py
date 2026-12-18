@@ -17,6 +17,82 @@ DESC = (
     "Coff0xc. Security researcher. Security engineer, AI security, "
     "and AI-enabled security."
 )
+WORK = (
+    {
+        "slug": "autoredteam",
+        "title": "AutoRedTeam",
+        "meta": "v4.1.0",
+        "lines": (
+            "Two loops: a local read-only look at MCP, skills,",
+            "and AI tools; an authorized run that leaves a trail.",
+        ),
+    },
+    {
+        "slug": "catchclaw",
+        "title": "catchclaw",
+        "meta": "Go · v6.0.1",
+        "lines": (
+            "Self-hosted AI stacks: Dify, LobeChat, Ollama.",
+            "25 profiles, 412 modules. A hit is not a finding.",
+        ),
+    },
+    {
+        "slug": "github-api-scan",
+        "title": "Github-API-scan",
+        "meta": "API keys",
+        "lines": (
+            "Leaked AI keys as (key, base_url) pairs.",
+            "Live checks need --authorized.",
+        ),
+    },
+    {
+        "slug": "forgedan",
+        "title": "FORGEDAN",
+        "meta": "arXiv:2511.13548",
+        "lines": (
+            "YAML suites, evidence matrices, QA receipts,",
+            "archives you can hash after they leave the machine.",
+        ),
+    },
+    {
+        "slug": "agentharbor",
+        "title": "agentharbor",
+        "meta": "honeypot",
+        "lines": (
+            "HTTP, SSH, MCP, a fake OpenAI API,",
+            "planted credentials, encrypted evidence.",
+        ),
+    },
+    {
+        "slug": "cofflab",
+        "title": "cofflab",
+        "meta": "public PoCs",
+        "lines": (
+            "Indexed at coff0xc.github.io/cofflab. Outside KEV,",
+            "an entry needs a public PoC and CVSS 8.5.",
+        ),
+    },
+    {
+        "slug": "coffee-skill",
+        "title": "coffee-skill",
+        "meta": "source-available",
+        "lines": (
+            "Eighteen AgentSkills workflows. Not open source.",
+            "Commercial use needs written permission.",
+        ),
+    },
+    {
+        "slug": "ctf-mcp",
+        "title": "CTF-MCP",
+        "meta": "126 tools",
+        "lines": (
+            "CTF tooling over MCP: crypto, web, pwn.",
+            "Fourteen of the critical ones are gated.",
+        ),
+    },
+)
+CARD_W = 400
+CARD_H = 118
 PALETTES = {
     "light": {
         "bg": "#e6e6e6",
@@ -235,6 +311,36 @@ def cover(theme: str, mobile: bool) -> str:
     return "\n".join(parts) + "\n"
 
 
+def card(theme: str, item: dict[str, object]) -> str:
+    assert_palette(theme)
+    palette = PALETTES[theme]
+    title = str(item["title"])
+    meta = str(item["meta"])
+    raw_lines = item["lines"]
+    if not isinstance(raw_lines, tuple):
+        raise SystemExit(f"{item['slug']} lines must be a tuple")
+    lines = tuple(str(line) for line in raw_lines)
+    alt = f"{title}. {meta}. " + " ".join(lines)
+    parts = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{CARD_W}" height="{CARD_H}" '
+        f'viewBox="0 0 {CARD_W} {CARD_H}" role="img" aria-labelledby="title desc">',
+        f'<title id="title">{escape(title)}</title>',
+        f'<desc id="desc">{escape(alt)}</desc>',
+        f'<rect width="{CARD_W}" height="{CARD_H}" rx="8" fill="{palette["window"]}" '
+        f'stroke="{palette["line"]}" stroke-width="1"/>',
+        f'<text x="20" y="38" fill="{palette["ink"]}" font-size="16" font-weight="600" '
+        f'font-family="{SANS}">{escape(title)}</text>',
+        f'<text x="{CARD_W - 20}" y="38" fill="{palette["muted"]}" font-size="12" '
+        f'font-family="{MONO}" text-anchor="end">{escape(meta)}</text>',
+        f'<text x="20" y="70" fill="{palette["muted"]}" font-size="13" '
+        f'font-family="{SANS}">{escape(lines[0])}</text>',
+        f'<text x="20" y="92" fill="{palette["muted"]}" font-size="13" '
+        f'font-family="{SANS}">{escape(lines[1])}</text>',
+        "</svg>",
+    ]
+    return "\n".join(parts) + "\n"
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -244,6 +350,7 @@ def main() -> None:
     )
     args = parser.parse_args()
     failures = []
+    planned: list[tuple[Path, str]] = []
     for theme in PALETTES:
         for mobile in (False, True):
             suffix = f"mobile-{theme}" if mobile else theme
@@ -253,15 +360,20 @@ def main() -> None:
                 raise SystemExit(f"{path.name} lost the Coff0xc handle")
             if "tspan" in content:
                 raise SystemExit(f"{path.name} still uses a split zero")
-            if args.check:
-                if not path.exists() or path.read_text(encoding="utf-8") != content:
-                    failures.append(str(path.relative_to(ROOT)))
-            else:
-                path.parent.mkdir(exist_ok=True)
-                path.write_text(content, encoding="utf-8", newline="\n")
+            planned.append((path, content))
+        for item in WORK:
+            path = ROOT / "assets" / f"work-{item['slug']}-{theme}.svg"
+            planned.append((path, card(theme, item)))
+    for path, content in planned:
+        if args.check:
+            if not path.exists() or path.read_text(encoding="utf-8") != content:
+                failures.append(str(path.relative_to(ROOT)))
+        else:
+            path.parent.mkdir(exist_ok=True)
+            path.write_text(content, encoding="utf-8", newline="\n")
     if failures:
         raise SystemExit("Out-of-date covers: " + ", ".join(failures))
-    print("Profile covers: " + ("verified" if args.check else "generated"))
+    print("Profile assets: " + ("verified" if args.check else "generated"))
 
 
 if __name__ == "__main__":

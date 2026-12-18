@@ -23,61 +23,53 @@ Two things sit on top of each other now. GitHub still leaks API keys in the same
 <p align="center">
   <a href="https://github.com/Coff0xc/AutoRedTeam-Orchestrator">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=Coff0xc&repo=AutoRedTeam-Orchestrator&hide_border=true&bg_color=161616&title_color=f2f2f2&text_color=b0b0b0&icon_color=8a8a8a">
-      <img src="https://github-readme-stats.vercel.app/api/pin/?username=Coff0xc&repo=AutoRedTeam-Orchestrator&hide_border=true&bg_color=f4f4f4&title_color=141414&text_color=4a4a4a&icon_color=5c5c5c" width="400" alt="AutoRedTeam-Orchestrator">
+      <source media="(prefers-color-scheme: dark)" srcset="assets/work-autoredteam-dark.svg">
+      <img src="assets/work-autoredteam-light.svg" width="400" height="118" alt="AutoRedTeam, v4.1.0. Two loops: a local read-only look at MCP, skills, and AI tools; an authorized run that leaves a trail.">
     </picture>
   </a>
   <a href="https://github.com/Coff0xc/catchclaw">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=Coff0xc&repo=catchclaw&hide_border=true&bg_color=161616&title_color=f2f2f2&text_color=b0b0b0&icon_color=8a8a8a">
-      <img src="https://github-readme-stats.vercel.app/api/pin/?username=Coff0xc&repo=catchclaw&hide_border=true&bg_color=f4f4f4&title_color=141414&text_color=4a4a4a&icon_color=5c5c5c" width="400" alt="catchclaw">
+      <source media="(prefers-color-scheme: dark)" srcset="assets/work-catchclaw-dark.svg">
+      <img src="assets/work-catchclaw-light.svg" width="400" height="118" alt="catchclaw, Go v6.0.1. Self-hosted AI stacks: Dify, LobeChat, Ollama. 25 profiles, 412 modules. A hit is not a finding.">
     </picture>
   </a>
   <a href="https://github.com/Coff0xc/Github-API-scan">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=Coff0xc&repo=Github-API-scan&hide_border=true&bg_color=161616&title_color=f2f2f2&text_color=b0b0b0&icon_color=8a8a8a">
-      <img src="https://github-readme-stats.vercel.app/api/pin/?username=Coff0xc&repo=Github-API-scan&hide_border=true&bg_color=f4f4f4&title_color=141414&text_color=4a4a4a&icon_color=5c5c5c" width="400" alt="Github-API-scan">
+      <source media="(prefers-color-scheme: dark)" srcset="assets/work-github-api-scan-dark.svg">
+      <img src="assets/work-github-api-scan-light.svg" width="400" height="118" alt="Github-API-scan. Leaked AI keys as (key, base_url) pairs. Live checks need --authorized.">
     </picture>
   </a>
   <a href="https://github.com/Coff0xc/LLM-Security-Assessment-Framework">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=Coff0xc&repo=LLM-Security-Assessment-Framework&hide_border=true&bg_color=161616&title_color=f2f2f2&text_color=b0b0b0&icon_color=8a8a8a">
-      <img src="https://github-readme-stats.vercel.app/api/pin/?username=Coff0xc&repo=LLM-Security-Assessment-Framework&hide_border=true&bg_color=f4f4f4&title_color=141414&text_color=4a4a4a&icon_color=5c5c5c" width="400" alt="FORGEDAN">
+      <source media="(prefers-color-scheme: dark)" srcset="assets/work-forgedan-dark.svg">
+      <img src="assets/work-forgedan-light.svg" width="400" height="118" alt="FORGEDAN, arXiv:2511.13548. YAML suites, evidence matrices, QA receipts, hashable archives.">
+    </picture>
+  </a>
+  <a href="https://github.com/Coff0xc/agentharbor">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/work-agentharbor-dark.svg">
+      <img src="assets/work-agentharbor-light.svg" width="400" height="118" alt="agentharbor honeypot. HTTP, SSH, MCP, a fake OpenAI API, planted credentials, encrypted evidence.">
+    </picture>
+  </a>
+  <a href="https://github.com/Coff0xc/cofflab">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/work-cofflab-dark.svg">
+      <img src="assets/work-cofflab-light.svg" width="400" height="118" alt="cofflab public PoCs, indexed at coff0xc.github.io/cofflab.">
+    </picture>
+  </a>
+  <a href="https://github.com/Coff0xc/coffee-skill">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/work-coffee-skill-dark.svg">
+      <img src="assets/work-coffee-skill-light.svg" width="400" height="118" alt="coffee-skill. Eighteen AgentSkills workflows. Source-available, not open source.">
+    </picture>
+  </a>
+  <a href="https://github.com/Coff0xc/CTF-MCP">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/work-ctf-mcp-dark.svg">
+      <img src="assets/work-ctf-mcp-light.svg" width="400" height="118" alt="CTF-MCP. 126 CTF tools over MCP: crypto, web, pwn. Fourteen of the critical ones are gated.">
     </picture>
   </a>
 </p>
-
-### [AutoRedTeam](https://github.com/Coff0xc/AutoRedTeam-Orchestrator)
-
-v4.1.0. Two loops. One is a local, read-only look at MCP servers, agent skills, and the AI tools on the same machine. The other is an authorized engagement that has to leave a trail. Default mode does not scan a network you do not own.
-
-### [catchclaw](https://github.com/Coff0xc/catchclaw)
-
-Go, v6.0.1. Self-hosted AI stacks: Dify, LobeChat, Ollama. 25 platform profiles, 412 modules. A hit is not a vulnerability. Written authorization first.
-
-### [Github-API-scan](https://github.com/Coff0xc/Github-API-scan)
-
-Leaked AI keys as `(key, base_url)` pairs. The question is whether the pair still works. Live checks need `--authorized`.
-
-### [FORGEDAN](https://github.com/Coff0xc/LLM-Security-Assessment-Framework)
-
-From [arXiv:2511.13548](https://arxiv.org/abs/2511.13548). YAML suites, evidence matrices, QA receipts, archives you can hash after they leave the machine.
-
-### [agentharbor](https://github.com/Coff0xc/agentharbor)
-
-Honeypot. HTTP, SSH, MCP, a fake OpenAI API, planted credentials, encrypted evidence.
-
-### [cofflab](https://github.com/Coff0xc/cofflab)
-
-Public PoCs, indexed at [coff0xc.github.io/cofflab](https://coff0xc.github.io/cofflab/). Outside KEV and confirmed in-the-wild use, an entry needs a public PoC and CVSS 8.5.
-
-### [coffee-skill](https://github.com/Coff0xc/coffee-skill)
-
-Eighteen AgentSkills workflows. Source-available, not open source. Commercial use needs written permission.
-
-### [CTF-MCP](https://github.com/Coff0xc/CTF-MCP)
-
-126 CTF tools over MCP: crypto, web, pwn. Fourteen of the critical ones are gated.
 
 ## CVE
 

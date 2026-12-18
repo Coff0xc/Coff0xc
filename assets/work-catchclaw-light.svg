@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="118" viewBox="0 0 400 118" role="img" aria-labelledby="title desc">
+<title id="title">catchclaw</title>
+<desc id="desc">catchclaw. Go · v6.0.1. Self-hosted AI stacks: Dify, LobeChat, Ollama. 25 profiles, 412 modules. A hit is not a finding.</desc>
+<rect width="400" height="118" rx="8" fill="#f4f4f4" stroke="#c4c4c4" stroke-width="1"/>
+<text x="20" y="38" fill="#141414" font-size="16" font-weight="600" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">catchclaw</text>
+<text x="380" y="38" fill="#4a4a4a" font-size="12" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, monospace" text-anchor="end">Go · v6.0.1</text>
+<text x="20" y="70" fill="#4a4a4a" font-size="13" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">Self-hosted AI stacks: Dify, LobeChat, Ollama.</text>
+<text x="20" y="92" fill="#4a4a4a" font-size="13" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">25 profiles, 412 modules. A hit is not a finding.</text>
+</svg>
