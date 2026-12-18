@@ -24,6 +24,7 @@
 <circle cx="94" cy="52" r="5" fill="#6e6e6e"/>
 <circle cx="112" cy="52" r="5" fill="#535353"/>
 <text x="1208" y="58" fill="#4a4a4a" font-size="13" font-weight="400" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, monospace" letter-spacing="1.2" text-anchor="end">coff0xc</text>
+<text x="144" y="58" fill="#4a4a4a" font-size="13" font-weight="400" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, monospace" letter-spacing="1.2">profile</text>
 <text x="88" y="156" fill="#141414" font-size="56" font-weight="600" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">Coff0xc</text>
 <rect x="88" y="174" width="120" height="1" fill="#c4c4c4"/>
 <text x="88" y="218" fill="#4a4a4a" font-size="13" font-weight="400" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.6">role</text>

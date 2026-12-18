@@ -92,7 +92,8 @@ WORK = (
     },
 )
 CARD_W = 400
-CARD_H = 118
+CARD_H = 126
+CARD_BAR = 32
 PALETTES = {
     "light": {
         "bg": "#e6e6e6",
@@ -241,6 +242,7 @@ def cover(theme: str, mobile: bool) -> str:
             spacing=0.8,
             anchor="end",
         )
+        text(x + 84, y + 23, "profile", 12, palette["muted"], MONO, spacing=0.8)
         text(x + 24, y + 96, "Coff0xc", 40, palette["ink"], SANS, weight=600)
         parts.append(
             f'<rect x="{x + 24}" y="{y + 110}" width="88" height="1" fill="{palette["line"]}"/>'
@@ -281,6 +283,7 @@ def cover(theme: str, mobile: bool) -> str:
             spacing=1.2,
             anchor="end",
         )
+        text(x + 96, y + 26, "profile", 13, palette["muted"], MONO, spacing=1.2)
         text(x + 40, y + 124, "Coff0xc", 56, palette["ink"], SANS, weight=600)
         parts.append(
             f'<rect x="{x + 40}" y="{y + 142}" width="120" height="1" fill="{palette["line"]}"/>'
@@ -328,13 +331,17 @@ def card(theme: str, item: dict[str, object]) -> str:
         f'<desc id="desc">{escape(alt)}</desc>',
         f'<rect width="{CARD_W}" height="{CARD_H}" rx="8" fill="{palette["window"]}" '
         f'stroke="{palette["line"]}" stroke-width="1"/>',
-        f'<text x="20" y="38" fill="{palette["ink"]}" font-size="16" font-weight="600" '
+        f'<rect width="{CARD_W}" height="{CARD_BAR}" rx="8" fill="{palette["bar"]}"/>',
+        f'<rect y="{CARD_BAR - 8}" width="{CARD_W}" height="8" fill="{palette["bar"]}"/>',
+        f'<line x1="0" y1="{CARD_BAR}" x2="{CARD_W}" y2="{CARD_BAR}" '
+        f'stroke="{palette["line"]}" stroke-width="1"/>',
+        f'<text x="16" y="21" fill="{palette["ink"]}" font-size="14" font-weight="600" '
         f'font-family="{SANS}">{escape(title)}</text>',
-        f'<text x="{CARD_W - 20}" y="38" fill="{palette["muted"]}" font-size="12" '
+        f'<text x="{CARD_W - 16}" y="21" fill="{palette["muted"]}" font-size="11" '
         f'font-family="{MONO}" text-anchor="end">{escape(meta)}</text>',
-        f'<text x="20" y="70" fill="{palette["muted"]}" font-size="13" '
+        f'<text x="16" y="64" fill="{palette["muted"]}" font-size="13" '
         f'font-family="{SANS}">{escape(lines[0])}</text>',
-        f'<text x="20" y="92" fill="{palette["muted"]}" font-size="13" '
+        f'<text x="16" y="86" fill="{palette["muted"]}" font-size="13" '
         f'font-family="{SANS}">{escape(lines[1])}</text>',
         "</svg>",
     ]
