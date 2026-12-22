@@ -7,7 +7,8 @@
 
 <p align="center">
   <strong>What happens after “Allow”?</strong><br>
-  I study how AI agents get access to files, tools, and credentials.
+  I study how AI agents get access to files, tools, and credentials.<br>
+  I build tools in <strong>Python</strong> and <strong>Go</strong> to audit MCP permissions and check AI releases.
 </p>
 
 <p align="center">
@@ -21,45 +22,79 @@
 <p align="center">
   <a href="https://github.com/Coff0xc/AutoRedTeam-Orchestrator"><picture>
     <source media="(max-width: 660px), (min-width: 768px) and (max-width: 1040px)" srcset="assets/ravens/autoredteam-small.svg">
-    <img width="49%" src="assets/ravens/autoredteam.svg" alt="AutoRedTeam — Local audits for MCP servers and AI client settings.">
+    <img width="49%" src="assets/ravens/autoredteam.svg" alt="AutoRedTeam — Python · MCP and AI client audits with file and line references.">
   </picture></a>
   <a href="https://github.com/Coff0xc/catchclaw"><picture>
     <source media="(max-width: 660px), (min-width: 768px) and (max-width: 1040px)" srcset="assets/ravens/catchclaw-small.svg">
-    <img width="49%" src="assets/ravens/catchclaw.svg" alt="CatchClaw — Security checks for AI apps before release.">
+    <img width="49%" src="assets/ravens/catchclaw.svg" alt="CatchClaw — Go · AI release checks with evidence you can review offline.">
   </picture></a>
   <br>
   <a href="https://coff0xc.github.io/cofflab/"><picture>
     <source media="(max-width: 660px), (min-width: 768px) and (max-width: 1040px)" srcset="assets/ravens/cofflab-small.svg">
-    <img width="49%" src="assets/ravens/cofflab.svg" alt="cofflab — Patch guidance and reports of active exploitation.">
+    <img width="49%" src="assets/ravens/cofflab.svg" alt="cofflab — Web and JSON feeds · CISA KEV status, active threats, and patch guidance by CVE.">
   </picture></a>
   <a href="https://github.com/Coff0xc/sahara"><picture>
     <source media="(max-width: 660px), (min-width: 768px) and (max-width: 1040px)" srcset="assets/ravens/sahara-small.svg">
-    <img width="49%" src="assets/ravens/sahara.svg" alt="Sahara — A honeypot for observing how agents use tools.">
+    <img width="49%" src="assets/ravens/sahara.svg" alt="Sahara — Go · A honeypot that records tool activity across decoy services.">
+  </picture></a>
+  <br>
+  <a href="https://github.com/Coff0xc/LLM-Security-Assessment-Framework"><picture>
+    <source media="(max-width: 660px), (min-width: 768px) and (max-width: 1040px)" srcset="assets/ravens/forgedan-small.svg">
+    <img width="49%" src="assets/ravens/forgedan.svg" alt="FORGEDAN — Python · Repeatable LLM evaluations with reports and QA records.">
+  </picture></a>
+  <a href="https://github.com/Coff0xc/Github-API-scan"><picture>
+    <source media="(max-width: 660px), (min-width: 768px) and (max-width: 1040px)" srcset="assets/ravens/api-scan-small.svg">
+    <img width="49%" src="assets/ravens/api-scan.svg" alt="Github-API-scan — Python · Masked reports of AI keys exposed in your repositories.">
   </picture></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Coff0xc/LLM-Security-Assessment-Framework/blob/main/docs/sample-report-pack/ready-for-handoff/README.md">FORGEDAN report</a>
+  <a href="https://github.com/Coff0xc/LLM-Security-Assessment-Framework/blob/main/docs/sample-report-pack/ready-for-handoff/suite-report.md">LLM report</a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/Coff0xc/cofflab-mcp">cofflab MCP</a>
+  <a href="https://github.com/Coff0xc/LLM-Security-Assessment-Framework/blob/main/docs/sample-report-pack/ready-for-handoff/suite-qa-receipt.md">QA log</a>
+  &nbsp;·&nbsp;
+  <a href="https://coff0xc.github.io/cofflab/data/index.json">CVE feeds</a>
 </p>
 
-### <img src="assets/ravens/spark.svg" width="21" height="21" align="absmiddle" alt=""> &nbsp;Security research
+### <img src="assets/ravens/spark.svg" width="21" height="21" align="absmiddle" alt=""> &nbsp;ARTEX disclosures
 
-**Whose report can the agent edit?**<br>In BaaRai ARTEX, I found that a worker assigned to one task could change another task’s report. [CVE‑2026‑151916](https://www.cve.org/CVERecord?id=CVE-2026-151916)
+<p align="center">
+  <picture>
+    <source media="(max-width: 660px), (min-width: 768px) and (max-width: 1040px)" srcset="assets/ravens/severity-small.svg">
+    <img width="99%" src="assets/ravens/severity.svg" alt="Eight published CVEs by CVSS 3.1 severity. One critical, one high, and six medium.">
+  </picture>
+</p>
+
+I reported flaws in how BaaRai ARTEX handled task isolation, file access, network restrictions, and command approvals.
+
+- **Whose report can the agent edit?** A worker assigned to one task could change another task’s report. [CVE‑2026‑151916](https://www.cve.org/CVERecord?id=CVE-2026-151916)
+- **Where can it write?** File changes could extend beyond the assigned workspace. [CVE‑2026‑151915](https://www.cve.org/CVERecord?id=CVE-2026-151915)
+- **Which files can it read?** The file service exposed the certificate authority’s private key. [CVE‑2026‑145661](https://www.cve.org/CVERecord?id=CVE-2026-145661)
 
 <details>
-<summary><b>My 8 disclosures</b> &nbsp;·&nbsp; BaaRai ARTEX</summary>
+<summary><b>All records</b> &nbsp;·&nbsp; CVSS 3.1 and 4.0</summary>
 
-| CVE | Area | CVSS 3.1 | CVSS 4.0 |
-| :--- | :--- | ---: | ---: |
-| [CVE-2026-151915](https://www.cve.org/CVERecord?id=CVE-2026-151915) | Workspace isolation | 9.8 | 9.3 |
-| [CVE-2026-145661](https://www.cve.org/CVERecord?id=CVE-2026-145661) | Private key protection | 8.8 | 8.7 |
-| [CVE-2026-151916](https://www.cve.org/CVERecord?id=CVE-2026-151916) | Report permissions | 6.5 | 7.1 |
-| [CVE-2026-145662](https://www.cve.org/CVERecord?id=CVE-2026-145662) | Model discovery | 5.4 | 5.3 |
-| [CVE-2026-145660](https://www.cve.org/CVERecord?id=CVE-2026-145660) | MCP credentials | 5.3 | 6.9 |
-| [CVE-2026-151914](https://www.cve.org/CVERecord?id=CVE-2026-151914) | Network scope | 5.3 | 6.9 |
-| [CVE-2026-151928](https://www.cve.org/CVERecord?id=CVE-2026-151928) | Command policy | 4.8 | 6.3 |
-| [CVE-2026-151929](https://www.cve.org/CVERecord?id=CVE-2026-151929) | Tool approvals | 4.8 | 6.3 |
+| Finding | v3.1 | v4.0 |
+| :--- | ---: | ---: |
+| Workspace isolation<br>[CVE-2026-151915](https://www.cve.org/CVERecord?id=CVE-2026-151915) | 9.8 | 9.3 |
+| Private key protection<br>[CVE-2026-145661](https://www.cve.org/CVERecord?id=CVE-2026-145661) | 8.8 | 8.7 |
+| Report permissions<br>[CVE-2026-151916](https://www.cve.org/CVERecord?id=CVE-2026-151916) | 6.5 | 7.1 |
+| Model discovery<br>[CVE-2026-145662](https://www.cve.org/CVERecord?id=CVE-2026-145662) | 5.4 | 5.3 |
+| MCP credentials<br>[CVE-2026-145660](https://www.cve.org/CVERecord?id=CVE-2026-145660) | 5.3 | 6.9 |
+| Network scope<br>[CVE-2026-151914](https://www.cve.org/CVERecord?id=CVE-2026-151914) | 5.3 | 6.9 |
+| Command policy<br>[CVE-2026-151928](https://www.cve.org/CVERecord?id=CVE-2026-151928) | 4.8 | 6.3 |
+| Tool approvals<br>[CVE-2026-151929](https://www.cve.org/CVERecord?id=CVE-2026-151929) | 4.8 | 6.3 |
 
 </details>
+
+### <img src="assets/ravens/spark.svg" width="21" height="21" align="absmiddle" alt=""> &nbsp;More projects
+
+- **[cofflab-mcp](https://github.com/Coff0xc/cofflab-mcp)** lets an agent look up affected versions and fixes in the [cofflab catalog](https://github.com/Coff0xc/cofflab) through a read-only interface.
+- **[coffee-skill](https://github.com/Coff0xc/coffee-skill)** collects workflows I use for software development, agent evaluation, and technical writing. [Browse the skills](https://coff0xc.github.io/skills/)
+- **[CTF-MCP](https://github.com/Coff0xc/CTF-MCP)** connects MCP clients to tools for capture-the-flag competitions and practice labs.
+
+### <img src="assets/ravens/spark.svg" width="21" height="21" align="absmiddle" alt=""> &nbsp;Writing & contact
+
+I write about agent permissions, MCP security, and how to document a finding so someone else can check it. I built my [site](https://github.com/Coff0xc/coff0xc.github.io) with **Astro** and **TypeScript**. It pulls project and skill listings directly from GitHub.
+
+[Read the blog](https://coff0xc.github.io/blog/) &nbsp;·&nbsp; [Subscribe to cofflab](https://coff0xc.github.io/cofflab/data/feed.atom)<br>[GitHub](https://github.com/coff0xc)
