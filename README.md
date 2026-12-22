@@ -98,3 +98,12 @@ I reported flaws in how BaaRai ARTEX handled task isolation, file access, networ
 I write about agent permissions, MCP security, and how to document a finding so someone else can check it. I built my [site](https://github.com/Coff0xc/coff0xc.github.io) with **Astro** and **TypeScript**. It pulls project and skill listings directly from GitHub.
 
 [Read the blog](https://coff0xc.github.io/blog/) &nbsp;·&nbsp; [Subscribe to cofflab](https://coff0xc.github.io/cofflab/data/feed.atom)<br>[GitHub](https://github.com/coff0xc)
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Coff0xc/Coff0xc/refs/heads/output/github-snake-dark.svg">
+    <img width="100%" src="https://raw.githubusercontent.com/Coff0xc/Coff0xc/refs/heads/output/github-snake.svg" alt="An animated green snake follows Coff0xc’s GitHub contributions.">
+  </picture>
+  <br>
+  <img src="assets/ravens/night-flight.webp" width="100%" alt="Two ravens fly over the city at night.">
+</p>
