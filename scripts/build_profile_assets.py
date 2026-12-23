@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SANS = "Segoe UI, Helvetica Neue, Arial, sans-serif"
 MONO = "ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, monospace"
 DESC = (
-    "Coff0xc. Security researcher. Security engineer, AI security, "
+    "coff0xc. Security researcher. Security engineer, AI security, "
     "and AI-enabled security."
 )
 WORK = (
@@ -163,7 +163,7 @@ def cover(theme: str, mobile: bool) -> str:
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
         f'viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
-        '<title id="title">Coff0xc</title>',
+        '<title id="title">coff0xc</title>',
         f'<desc id="desc">{escape(DESC)}</desc>',
         "<defs>",
         '<pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">',
@@ -243,7 +243,7 @@ def cover(theme: str, mobile: bool) -> str:
             anchor="end",
         )
         text(x + 84, y + 23, "profile", 12, palette["muted"], MONO, spacing=0.8)
-        text(x + 24, y + 96, "Coff0xc", 40, palette["ink"], SANS, weight=600)
+        text(x + 24, y + 96, "coff0xc", 40, palette["ink"], SANS, weight=600)
         parts.append(
             f'<rect x="{x + 24}" y="{y + 110}" width="88" height="1" fill="{palette["line"]}"/>'
         )
@@ -284,7 +284,7 @@ def cover(theme: str, mobile: bool) -> str:
             anchor="end",
         )
         text(x + 96, y + 26, "profile", 13, palette["muted"], MONO, spacing=1.2)
-        text(x + 40, y + 124, "Coff0xc", 56, palette["ink"], SANS, weight=600)
+        text(x + 40, y + 124, "coff0xc", 56, palette["ink"], SANS, weight=600)
         parts.append(
             f'<rect x="{x + 40}" y="{y + 142}" width="120" height="1" fill="{palette["line"]}"/>'
         )
@@ -307,8 +307,8 @@ def cover(theme: str, mobile: bool) -> str:
         text(x + 812, y + 124, "8", 18, palette["ink"], SANS)
         text(x + 732, y + 186, "lab", 13, palette["muted"], MONO, spacing=0.6)
         text(x + 812, y + 186, "coff0xc.github.io", 16, palette["ink"], SANS)
-        text(x + 732, y + 222, "code", 13, palette["muted"], MONO, spacing=0.6)
-        text(x + 812, y + 222, "github.com/coff0xc", 16, palette["ink"], SANS)
+        text(x + 732, y + 222, "stack", 13, palette["muted"], MONO, spacing=0.6)
+        text(x + 812, y + 222, "Python · Go · TypeScript", 16, palette["ink"], SANS)
 
     parts.append("</svg>")
     return "\n".join(parts) + "\n"
@@ -363,8 +363,8 @@ def main() -> None:
             suffix = f"mobile-{theme}" if mobile else theme
             path = ROOT / "assets" / f"profile-{suffix}.svg"
             content = cover(theme, mobile)
-            if "Coff0xc" not in content:
-                raise SystemExit(f"{path.name} lost the Coff0xc handle")
+            if "coff0xc" not in content:
+                raise SystemExit(f"{path.name} lost the coff0xc handle")
             if "tspan" in content:
                 raise SystemExit(f"{path.name} still uses a split zero")
             planned.append((path, content))

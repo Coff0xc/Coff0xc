@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300" role="img" aria-labelledby="title desc">
-<title id="title">Coff0xc</title>
-<desc id="desc">Coff0xc. Security researcher. Security engineer, AI security, and AI-enabled security.</desc>
+<title id="title">coff0xc</title>
+<desc id="desc">coff0xc. Security researcher. Security engineer, AI security, and AI-enabled security.</desc>
 <defs>
 <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
 <circle cx="1.2" cy="1.2" r="1" fill="#cfcfcf"/>
@@ -25,7 +25,7 @@
 <circle cx="82" cy="46" r="4.5" fill="#535353"/>
 <text x="674" y="51" fill="#4a4a4a" font-size="12" font-weight="400" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.8" text-anchor="end">coff0xc</text>
 <text x="112" y="51" fill="#4a4a4a" font-size="12" font-weight="400" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.8">profile</text>
-<text x="52" y="124" fill="#141414" font-size="40" font-weight="600" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">Coff0xc</text>
+<text x="52" y="124" fill="#141414" font-size="40" font-weight="600" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">coff0xc</text>
 <rect x="52" y="138" width="88" height="1" fill="#c4c4c4"/>
 <text x="52" y="176" fill="#4a4a4a" font-size="12" font-weight="400" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, monospace">role</text>
 <text x="116" y="176" fill="#141414" font-size="14" font-weight="400" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">Security Researcher</text>

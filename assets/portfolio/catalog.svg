@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="124" height="32" viewBox="0 0 124 32" role="img" aria-labelledby="title">
+  <title id="title">CVE catalog</title>
+  <rect x=".5" y=".5" width="123" height="31" rx="16" fill="#d2fb4f" stroke="#b3d846"/>
+  <g fill="none" stroke="#121614" stroke-width="1.55" stroke-linecap="round">
+    <circle cx="16" cy="15" r="5.25"/>
+    <path d="m20 19 3.4 3.4"/>
+  </g>
+  <text x="30" y="20.8" font-family="Arial, Liberation Sans, sans-serif" font-weight="bold" font-size="13.5" fill="#111713">CVE catalog</text>
+</svg>

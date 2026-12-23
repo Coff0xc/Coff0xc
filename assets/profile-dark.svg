@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="340" viewBox="0 0 1280 340" role="img" aria-labelledby="title desc">
-<title id="title">Coff0xc</title>
-<desc id="desc">Coff0xc. Security researcher. Security engineer, AI security, and AI-enabled security.</desc>
+<title id="title">coff0xc</title>
+<desc id="desc">coff0xc. Security researcher. Security engineer, AI security, and AI-enabled security.</desc>
 <defs>
 <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
 <circle cx="1.2" cy="1.2" r="1" fill="#1c1c1c"/>
@@ -25,7 +25,7 @@
 <circle cx="112" cy="52" r="5" fill="#a8a8a8"/>
 <text x="1208" y="58" fill="#b0b0b0" font-size="13" font-weight="400" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, monospace" letter-spacing="1.2" text-anchor="end">coff0xc</text>
 <text x="144" y="58" fill="#b0b0b0" font-size="13" font-weight="400" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, monospace" letter-spacing="1.2">profile</text>
-<text x="88" y="156" fill="#f2f2f2" font-size="56" font-weight="600" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">Coff0xc</text>
+<text x="88" y="156" fill="#f2f2f2" font-size="56" font-weight="600" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">coff0xc</text>
 <rect x="88" y="174" width="120" height="1" fill="#3a3a3a"/>
 <text x="88" y="218" fill="#b0b0b0" font-size="13" font-weight="400" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.6">role</text>
 <text x="168" y="218" fill="#f2f2f2" font-size="18" font-weight="400" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">Security Researcher</text>
@@ -36,6 +36,6 @@
 <text x="860" y="156" fill="#f2f2f2" font-size="18" font-weight="400" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">8</text>
 <text x="780" y="218" fill="#b0b0b0" font-size="13" font-weight="400" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.6">lab</text>
 <text x="860" y="218" fill="#f2f2f2" font-size="16" font-weight="400" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">coff0xc.github.io</text>
-<text x="780" y="254" fill="#b0b0b0" font-size="13" font-weight="400" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.6">code</text>
-<text x="860" y="254" fill="#f2f2f2" font-size="16" font-weight="400" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">github.com/coff0xc</text>
+<text x="780" y="254" fill="#b0b0b0" font-size="13" font-weight="400" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.6">stack</text>
+<text x="860" y="254" fill="#f2f2f2" font-size="16" font-weight="400" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">Python · Go · TypeScript</text>
 </svg>
